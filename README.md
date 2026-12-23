@@ -1,22 +1,35 @@
 # CEDG partner activities
 
-Interactive, browser-based activities built on the CEDG case study from the Microsoft AI Value Accelerator (AVA). They're designed for in-room sessions where attendees use their own laptop or PC:
+Hands-on activities for partners, built on CEDG, the fictional case study company in the Microsoft AI Value Accelerator (AVA). They run in your web browser on a laptop or PC.
 
-- no sign-in and nothing to install
-- nothing typed is saved or sent, and closing the page clears it
-- no cookies, analytics or calls to other websites
+**Open the activities:** [Add site link]
 
-This repo is intended as an example or learning tool.
+## Prepare for your first CEDG executive meeting
 
-## What's in this repository
+A whiteboard activity in two short parts, each followed by a debrief:
+
+- **Part 1 (about 12 minutes):** choose a CEDG executive and put your point of view on a digital whiteboard.
+- **Part 2 (about 10 minutes):** write the discovery questions you'd ask.
+
+## Using the activity
+
+- No sign-in and nothing to install. Best in Microsoft Edge or another modern browser.
+- Nothing you type is saved or sent. Closing or refreshing the page clears it, so keep it open until the debrief.
+- Select **Download** to keep a copy. The downloaded file works without an internet connection.
+
+## About CEDG
+
+CEDG (Caldova Engineering and Design Group) is a fictional company. The names, people and figures in these activities are made up for learning purposes.
+
+## About this repository
+
+This repository is intended as an example or learning tool. Each activity is one self-contained HTML file. The pages use no cookies, analytics or sign-in, and make no calls to other websites.
 
 | Path | What it is |
 |---|---|
-| `index.html` | Landing page that lists the activities |
-| `earn-commitment/index.html` | Earn commitment whiteboard activity: *Prepare for your first CEDG executive meeting* |
-| `.nojekyll` | Tells GitHub Pages to publish the files exactly as they are |
-
-Each activity is one self-contained HTML file (styles, script and images are inside it). The same file works on the website or downloaded and opened locally. The hosted activity shows a **Download** button; the downloaded copy hides it.
+| `index.html` | Landing page |
+| `earn-commitment/index.html` | The whiteboard activity |
+| `.nojekyll` | Tells GitHub Pages to publish the files as they are |
 
 ## Trademarks
 
