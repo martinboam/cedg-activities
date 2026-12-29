@@ -2,7 +2,7 @@
 <html lang="en-US" dir="ltr" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="2.4">
+<meta name="version" content="2.6">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Interactive whiteboard activity from the Microsoft AI Value Accelerator (AVA): prepare for your first CEDG executive meeting, then check what you learned. No sign-in. Nothing you type is sent anywhere.">
 <meta name="color-scheme" content="light dark">
@@ -698,6 +698,37 @@ details.glance .glink{margin-top:4px;padding-inline:0;}
 .optbadge{display:inline-block;vertical-align:middle;margin-inline-start:12px;font-family:var(--font-body,inherit);font-size:13px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;border-radius:999px;padding:3px 10px;background:var(--chip-bg);color:var(--muted);border:1px solid var(--chip-line);}
 .endnote{margin:0 0 16px;}
 @media print{.optbadge{display:none !important;}}
+
+/* v2.5 Meet CEDG: keep the three figures on one row */
+.casehead .stats{display:grid;grid-template-columns:max-content max-content minmax(0,1fr);gap:14px 0;align-items:stretch;}
+.casehead .stat{align-items:flex-start;}
+.casehead .stat .ico{margin-top:1px;}
+.casehead .stat:last-child{padding-inline-end:0;}
+.casehead .stat b{white-space:nowrap;}
+@media (max-width:640px){
+  .casehead .stats{grid-template-columns:1fr 1fr;gap:14px;}
+  .casehead .stat{border:none;padding:0;}
+  .casehead .stat:last-child{grid-column:1/-1;}
+}
+
+/* v2.6 space pass: more of the whiteboard on a laptop screen */
+@media (min-width:760px){
+  .topbar{position:relative;}
+  .tabband{position:sticky;inset-block-start:0;z-index:20;}
+  .tabbar{padding-top:8px;}
+  .tab{min-height:48px;}
+  .tab .tpill,.tab .tpill img{width:30px;height:30px;}
+}
+@media (min-width:760px) and (min-height:761px){.nav{padding-block:9px;}}
+@media (min-width:760px) and (max-height:760px){
+  .nav{position:static;margin:20px 0 0;padding:12px 0 0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;}
+}
+.introrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin:0 0 14px;}
+.introrow .wbintro{flex:1 1 440px;min-width:0;}
+.introrow .wbintro .lead{margin:0;}
+.introrow .outcome{margin:0;}
+.stepsp>summary{padding:6px 0;}
+@media (min-width:760px) and (max-height:820px){.hero1 .hero-visual{min-height:150px;}}
 /* ---------- knowledge check ---------- */
 .kc{padding:22px 24px;}
 .kctop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:0 0 6px;}
@@ -759,10 +790,10 @@ a.theme-btn{text-decoration:none;}
     <a class="theme-btn dl-btn" id="dlBtn" href="index.html" download="CEDG-Earn-Commitment-Activity.html" hidden aria-label="Download this activity to use offline" title="Download this activity to use offline"><span class="ico i-download" aria-hidden="true"></span><span class="tlabel">Download</span></a>
     <button type="button" class="theme-btn" id="themeBtn" aria-label="Switch between light and dark mode"></button>
   </div>
-  <div class="tabband"><div class="tabbar" id="tabs" role="tablist" aria-label="Activity sections"></div></div>
 </header>
+<div class="tabband"><div class="tabbar" id="tabs" role="tablist" aria-label="Activity sections"></div></div>
 <main id="app" role="tabpanel" aria-live="off"></main>
-<footer><p class="ftag">CEDG · People. Places. Possibilities.</p><p>Based on the Microsoft AI Value Accelerator (AVA). Nothing you type is sent anywhere. Closing or refreshing this page clears your notes. If you want to keep them, copy or save your prep sheet at the end.</p><p class="ver">Version 2.4 · 29 December 2026</p></footer>
+<footer><p class="ftag">CEDG · People. Places. Possibilities.</p><p>Based on the Microsoft AI Value Accelerator (AVA). Nothing you type is sent anywhere. Closing or refreshing this page clears your notes. If you want to keep them, copy or save your prep sheet at the end.</p><p class="ver">Version 2.6 · 29 December 2026</p></footer>
 
 <script>
 (function(){
@@ -1218,9 +1249,10 @@ function scMeet(){
 function scP1(){
   var p=S.who?P():null;
   return h('section',null,
-    h('div',{class:'wbintro'},h('h2',null,'Prepare for executive engagement'),
-      h('p',{class:'lead'},'On your own, prepare for your first meeting with '+(p?p.name+', '+p.role+' at CEDG':'one CEDG stakeholder')+'. Put your point of view on the whiteboard.')),
-    outcome('a point of view you will bring to '+(p?p.first:'your stakeholder')+'.'),
+    h('div',{class:'introrow'},
+      h('div',{class:'wbintro'},h('h2',{class:'sr'},'Prepare for executive engagement'),
+        h('p',{class:'lead'},'On your own, prepare for your first meeting with '+(p?p.name+', '+p.role+' at CEDG':'one CEDG stakeholder')+'. Put your point of view on the whiteboard.')),
+      outcome('a point of view you will bring to '+(p?p.first:'your stakeholder')+'.')),
     h('div',{class:'wbwrap'},stepsP1(),boardP1()),
     nav('meet','d1','Finished? Go to the debrief','Back to '+(p?p.first+'\u2019s profile':'your stakeholder')));
 }
@@ -1441,9 +1473,10 @@ function scP2(){
     h('span',null,'Part 1 ends with a short debrief. ',h('button',{type:'button',class:'btn link',style:'padding:0;font-size:inherit;min-height:0',onclick:function(){go('d1');}},'Open the Part 1 debrief'),' if you skipped it.')):null;
   return h('section',null,
     nudge,
-    h('div',{class:'wbintro'},h('h2',null,'Prepare to discover what matters'),
-      h('p',{class:'lead'},'Sarah Whitman, CEDG\u2019s executive sponsor, has opened the doors. Your discovery meeting with '+(p?p.first:'your stakeholder')+' is booked. Write one question for each of the five areas on the discovery whiteboard.')),
-    outcome('one discovery question for each of the five areas.'),
+    h('div',{class:'introrow'},
+      h('div',{class:'wbintro'},h('h2',{class:'sr'},'Prepare to discover what matters'),
+        h('p',{class:'lead'},'Sarah Whitman, CEDG\u2019s executive sponsor, has opened the doors. Your discovery meeting with '+(p?p.first:'your stakeholder')+' is booked. Write one question for each of the five areas on the discovery whiteboard.')),
+      outcome('one discovery question for each of the five areas.')),
     h('div',{class:'wbwrap'},stepsP2(),boardP2(count)),
     h('div',{class:'nav'},h('button',{type:'button',class:'btn',onclick:function(){go('d1');}},'Back'),h('span',{class:'spacer'}),counter,
       h('button',{type:'button',class:'btn primary',onclick:function(){go('d2');}},'Finished? Go to the debrief')));

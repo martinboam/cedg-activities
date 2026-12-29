@@ -31,7 +31,7 @@ This repository is intended as an example or learning tool. Each activity is one
 | Path | What it is |
 |---|---|
 | `index.html` | Landing page |
-| `earn-commitment/index.html` | The whiteboard activity (version 2.4, shown at the bottom of the page) |
+| `earn-commitment/index.html` | The whiteboard activity (version 2.6, shown at the bottom of the page) |
 | `.nojekyll` | Tells GitHub Pages to publish the files as they are |
 
 ## Trademarks
