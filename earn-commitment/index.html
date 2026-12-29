@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="en-US" dir="ltr" data-theme="light">
 <head>
-<meta charset="utf-8"><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta charset="utf-8">
+<meta name="version" content="2.4">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Interactive whiteboard activity from the Microsoft AI Value Accelerator (AVA): prepare for your first CEDG executive meeting. No sign-in. Nothing you type is saved or sent.">
+<meta name="description" content="Interactive whiteboard activity from the Microsoft AI Value Accelerator (AVA): prepare for your first CEDG executive meeting, then check what you learned. No sign-in. Nothing you type is sent anywhere.">
 <meta name="color-scheme" content="light dark">
-<title>CEDG Whiteboard Activity: Prepare for Your Executive Meeting</title>
+<title>CEDG Whiteboard Activity with Knowledge Check</title>
 <style>
 :root{
   color-scheme:light; --plate:transparent;
@@ -415,12 +416,7 @@ details.glance .glink{margin-top:4px;padding-inline:0;}
 .progress{display:none;}
 .wbintro h2{margin-top:0;}
 .wbintro .lead{max-width:none;}
-.wbwrap{display:flex;flex-direction:column;gap:18px;margin:0 0 14px;}
-.wbwrap>.stepsp{order:-1;}
-@media (min-width:1100px){
-  .wbwrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;align-items:start;gap:24px;}
-  .wbwrap>.stepsp{order:0;position:sticky;inset-block-start:138px;max-height:calc(100vh - 160px);overflow:auto;}
-}
+.wbwrap{display:flex;flex-direction:column;gap:14px;margin:0 0 14px;}
 .wb{--surface:#FFFFFF;--surface-2:#F7F6FD;--ink:#1B1D3A;--ink-2:#3B3F60;--muted:#5F6478;--accent:#6B35D9;--accent-ink:#FFFFFF;--icon-bg:#E9E5FA;--callout-bg:#ECE9FB;--callout-ink:#5B5A9E;--chip-bg:#EEF1FA;--chip-line:#DDE2F0;--line:#DBE1EA;--good:#0D7362;--good-bg:#E3F4EF;--warn:#8A5200;--warn-bg:#FFF2DB;--focus:#6B35D9;
   color-scheme:light;color:var(--ink);position:relative;border-radius:14px;padding:11px;
   background:linear-gradient(#474b52,#2b2e33) top left/24px 24px no-repeat,linear-gradient(#474b52,#2b2e33) top right/24px 24px no-repeat,linear-gradient(#474b52,#2b2e33) bottom left/24px 24px no-repeat,linear-gradient(#474b52,#2b2e33) bottom right/24px 24px no-repeat,linear-gradient(180deg,#F1F3F5 0%,#C9CDD3 48%,#E6E8EB 100%);
@@ -484,10 +480,16 @@ details.glance .glink{margin-top:4px;padding-inline:0;}
 .ideas-d .chips{margin-top:6px;}
 .chip.sm{font-size:14px;min-height:38px;padding:6px 10px;}
 .stepsp{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:2px 18px 8px;}
-.stepsp>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;padding:12px 0;}
+.stepsp>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:10px 0;min-height:44px;}
 .stepsp>summary::-webkit-details-marker{display:none;}
-.stepsp>summary::after{content:"+";font-size:20px;color:var(--accent);}
-.stepsp[open]>summary::after{content:"\2212";}
+.ssum{display:flex;flex-wrap:wrap;gap:4px 18px;flex:1 1 auto;font-size:15px;font-weight:600;color:var(--ink-2);}
+.ss{display:inline-flex;align-items:center;gap:8px;}
+.ssn{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--icon-bg);color:var(--accent);font-size:13px;font-weight:700;}
+.stog{margin-inline-start:auto;font-size:14px;font-weight:600;color:var(--accent);white-space:nowrap;}
+.stog::after{content:" +";}
+.stepsp[open] .stog::after{content:" \2212";}
+.stepsp[open]>summary{border-bottom:1px solid var(--chip-line);margin-bottom:14px;}
+@media (min-width:900px){.stepsp .three{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;}}
 .three{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:16px;}
 .three>li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;}
 .tn{font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--accent);line-height:1.1;}
@@ -497,8 +499,9 @@ details.glance .glink{margin-top:4px;padding-inline:0;}
 .qs li{margin:3px 0;}
 .srow{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;}
 .lensl{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px;font-size:14px;}
-.outcome{display:flex;gap:10px;align-items:center;margin:4px 0 0;font-size:16px;color:var(--ink-2);}
-.outcome .ico{width:26px;height:26px;color:var(--accent);}
+.outcome{display:flex;gap:10px;align-items:center;width:fit-content;max-width:100%;margin:0 0 14px;padding:10px 16px;border-radius:12px;background:var(--icon-bg);font-size:17px;color:var(--ink);}
+.outcome .ico{width:24px;height:24px;flex:none;color:var(--accent);}
+.wbintro .lead{margin-bottom:12px;}
 .stepsp .wb{margin-top:8px;}
 .stepsp .wbcols{grid-template-columns:1fr;gap:14px;}
 .stepsp .wbcols>.wbcol{padding:0;border:0;}
@@ -523,10 +526,19 @@ details.glance .glink{margin-top:4px;padding-inline:0;}
 .ddef{margin:0 2px 10px;font-size:14px;color:#3B3F60;}
 .da-success .ddef{color:#1B1D3A;}
 .darea .ideas{background:rgba(255,255,255,.75);}
-.pause{display:flex;gap:14px;align-items:center;margin:0 0 18px;padding:16px 18px;border-radius:var(--radius);background:var(--accent);color:var(--accent-ink);}
-.pause .icirc{background:rgba(255,255,255,.2);color:var(--accent-ink);}
-.pt{margin:0;font-family:var(--font-display);font-size:22px;font-weight:700;line-height:1.25;}
-.ps{margin:2px 0 0;font-size:16px;}
+.pause{margin:0 0 18px;padding:20px 24px 22px;border-radius:var(--radius);background:var(--surface);color:var(--ink);box-shadow:var(--shadow);border-inline-start:6px solid var(--accent);}
+.pt{margin:0;font-family:var(--font-display);font-size:24px;font-weight:700;line-height:1.25;}
+.ps{margin:4px 0 16px;font-size:16px;color:var(--muted);}
+.dql{list-style:none;margin:0;padding:0;display:grid;gap:14px;}
+.dql li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;font-size:19px;font-weight:600;line-height:1.4;}
+.dqn{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--icon-bg);color:var(--accent);font-size:15px;font-weight:700;}
+.fold{margin:0 0 16px;background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:0 18px;}
+.fold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;font-weight:600;color:var(--accent);}
+.fold>summary::-webkit-details-marker{display:none;}
+.fold>summary::after{content:"+";font-size:20px;}
+.fold[open]>summary::after{content:"\2212";}
+.fold[open]{padding-bottom:16px;}
+.fold .wb{margin-top:4px;}
 .dqs{display:grid;gap:16px;margin:0 0 16px;}
 @media (min-width:900px){.dqs{grid-template-columns:1fr 1fr;align-items:start;}}
 .dq{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px;}
@@ -545,6 +557,189 @@ details.glance .glink{margin-top:4px;padding-inline:0;}
 .dtop{position:sticky;inset-block-start:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 -18px 14px;padding:12px 18px;background:var(--surface);box-shadow:var(--shadow);}
 .dfoot{display:flex;justify-content:flex-end;margin-top:8px;}
 .drawer .card{padding:16px 18px;}
+/* ---------- 23 Dec: start page in one column ---------- */
+.hero.hero1{display:block;margin-block-end:16px;}
+.hero1 .hero-visual{min-height:180px;}
+.hero1 .hero-photo{background-position:center 62%;}
+.hero1 .hero-text{padding:22px 18px 4px;}
+.hero1 .hero-title{font-size:32px;line-height:1.15;margin:4px 0 12px;}
+.hero1 .scenario{font-size:20px;line-height:1.5;color:var(--ink);max-width:64ch;margin:0;}
+@media (min-width:760px){.hero1 .hero-visual{min-height:210px;}.hero1 .hero-text{padding:26px 24px 6px;}.hero1 .hero-title{font-size:38px;}}
+/* ---------- case study picture ---------- */
+/* CEDG brand panel beside the heading, as on the Meet CEDG slide */
+.casehead{display:grid;gap:16px;margin:0 0 18px;}
+.casehead .sect{margin-top:4px;}
+.casehead .stats{margin-bottom:0;}
+.casepic{position:relative;order:-1;margin:0;height:180px;border-radius:var(--radius);overflow:hidden;}
+.casepic .hero-visual{position:absolute;inset:0;min-height:0;}
+@media (min-width:600px){.casepic{height:210px;}}
+@media (min-width:900px){
+  .casehead{grid-template-columns:minmax(0,600px) minmax(0,1fr);gap:20px;align-items:stretch;}
+  .casehead-text{align-self:center;}
+  .casepic{order:0;height:auto;min-height:230px;}
+  .casepic .hero-brand{inset-block-start:16px;inset-inline-start:16px;}
+}
+/* ---------- Part 1, step 1: meet your stakeholder ---------- */
+.meet-tip{display:flex;gap:10px;align-items:flex-start;margin:0 0 16px;font-size:15px;color:var(--ink-2);}
+.meet-tip .ico{width:20px;height:20px;flex:none;color:var(--accent);}
+.person[aria-pressed="true"] .pgo::after{content:none;}
+.mprof{margin-top:24px;}
+.mprof .mpname{margin:0;font-size:22px;font-weight:700;}
+/* ---------- ideas: try first, then compare ---------- */
+.colhint{margin:-2px 0 10px;font-size:14px;color:var(--muted);}
+.idrow{display:flex;flex-wrap:wrap;align-items:center;gap:2px 16px;margin-top:6px;}
+.exlock{font-size:13px;color:var(--muted);}
+.exlist{margin:0;padding-inline-start:20px;}
+.exlist li{margin:4px 0;font-size:15px;}
+[hidden]{display:none !important;}
+/* ---------- simpler debriefs ---------- */
+
+/* ---------- 23 Dec (2): start page fills the width ---------- */
+.hero1 .startgrid{display:grid;gap:16px;align-items:center;}
+.hero1 .before{margin:0 18px;}
+.hero1 .before .chead{margin-bottom:10px;}
+.hero1 .before .icirc{width:40px;height:40px;}
+.hero1 .before .icirc .ico{width:22px;height:22px;}
+.hero1 .before .rules{font-size:16px;color:var(--ink-2);}
+.parts.tiles li{background:var(--surface-2);border-radius:12px;padding:14px 16px;}
+.parts.tiles b{display:block;font-size:17px;line-height:1.3;}
+.ptime{display:block;margin:2px 0 6px;font-size:14px;font-weight:600;color:var(--accent);}
+@media (min-width:760px){.parts.tiles{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));}}
+@media (min-width:900px){
+  .hero1 .startgrid{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;padding-inline-end:18px;}
+  .hero1 .before{margin:20px 0 0;}
+  .hero1 .scenario{max-width:none;}
+}
+/* compact part header: label and steps on one line */
+.stepbox{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;margin:0 0 14px;}
+.stepbox .eyebrow{margin:0;}
+/* start over in the top bar */
+.i-reset{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.7'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M4.5%2012a7.5%207.5%200%201%200%202.2-5.3'/%3E%3Cpath%20d='M4.5%204.5v4.2h4.2'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.7'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M4.5%2012a7.5%207.5%200%201%200%202.2-5.3'/%3E%3Cpath%20d='M4.5%204.5v4.2h4.2'/%3E%3C/svg%3E");}
+.reset-btn .ico{color:var(--ink-2);}
+/* hints: Show a hint / Hide hint */
+.hintbtn .ico{width:18px;height:18px;color:var(--accent);}
+.hintrow{margin:-6px 0 8px;}
+.wbcol>.ideas.hint{margin:0 0 12px;}
+.ideas.hint p{font-size:15px;}
+/* Meet your stakeholder: once chosen, a compact row and the profile straight underneath */
+.meetchosen{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 14px;padding:12px 16px;background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);}
+.meetchosen img{width:56px;height:56px;border-radius:50%;object-fit:cover;}
+.mcwho{display:flex;flex-direction:column;line-height:1.3;}
+.mcwho b{font-size:18px;}
+.mclabel{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--eyebrow);}
+.readcue{display:flex;gap:10px;align-items:flex-start;margin:0 0 4px;padding:12px 16px;border-radius:12px;background:var(--icon-bg);font-size:16px;color:var(--ink);}
+.readcue .ico{width:22px;height:22px;flex:none;margin-top:1px;color:var(--accent);}
+.readcue+.mprof{margin-top:18px;}
+.hintl{margin:0;font-size:14px;}
+.hint p+.hintl{margin-top:2px;}
+
+/* ---------- v2.x: replies and prep sheet ---------- */
+.i-copy{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.7'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='8.5'%20y='8.5'%20width='11'%20height='11'%20rx='2'/%3E%3Cpath%20d='M15.5%208.5V6.5a2%202%200%200%200-2-2h-7a2%202%200%200%200-2%202v7a2%202%200%200%200%202%202h2'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.7'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='8.5'%20y='8.5'%20width='11'%20height='11'%20rx='2'/%3E%3Cpath%20d='M15.5%208.5V6.5a2%202%200%200%200-2-2h-7a2%202%200%200%200-2%202v7a2%202%200%200%200%202%202h2'/%3E%3C/svg%3E");}
+.i-save{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.7'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M12%204.5v10'/%3E%3Cpath%20d='M7.8%2010.6%2012%2014.8l4.2-4.2'/%3E%3Cpath%20d='M5%2015.5v2a2%202%200%200%200%202%202h10a2%202%200%200%200%202-2v-2'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.7'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M12%204.5v10'/%3E%3Cpath%20d='M7.8%2010.6%2012%2014.8l4.2-4.2'/%3E%3Cpath%20d='M5%2015.5v2a2%202%200%200%200%202%202h10a2%202%200%200%200%202-2v-2'/%3E%3C/svg%3E");}
+.rpbox{margin:10px 0 0;}
+.reply{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;border-radius:12px;background:var(--surface);color:var(--ink);border:1px solid var(--chip-line);border-inline-start:4px solid var(--accent);}
+.reply.good{border-inline-start-color:var(--good);}
+.reply.weak{border-inline-start-color:var(--warn);}
+.reply img{width:40px;height:40px;border-radius:50%;object-fit:cover;}
+.reply p{margin:0;}
+.reply .rwho{font-size:13px;font-weight:700;color:var(--muted);}
+.reply .rq{margin:2px 0 6px;font-size:15px;line-height:1.45;}
+.reply .reff{font-size:13px;color:var(--muted);}
+.sacts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin:0 0 16px;}
+.sacts .btn .ico{width:18px;height:18px;}
+.sstatus{margin:0;font-size:14px;font-weight:600;}
+.sstatus.good{color:var(--good);}
+.sstatus.bad{color:var(--warn);}
+.sheet{background:var(--surface);color:var(--ink);border:1px solid var(--chip-line);border-radius:16px;padding:24px 28px;margin:0 0 8px;}
+.shtop{border-bottom:2px solid var(--accent);padding:0 0 14px;margin:0 0 18px;}
+.shtop .clabel{margin:0 0 8px;}
+.shwho{display:flex;align-items:center;gap:12px;}
+.shwho img{width:48px;height:48px;border-radius:50%;object-fit:cover;}
+.shname{margin:0;font-family:var(--font-display);font-size:22px;line-height:1.2;}
+.shcore{margin:12px 0 0;}
+.sbest{margin:0 0 18px;padding:12px 16px;border-radius:12px;background:var(--icon-bg);border-inline-start:4px solid var(--accent);}
+.sbest .clabel{margin:0 0 4px;}
+.sbq{margin:0;font-size:17px;font-weight:600;}
+.ssec{margin:0 0 18px;}
+.sh{margin:0 0 10px;font-size:17px;font-weight:700;}
+.scols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 20px;}
+.scol h5{margin:0 0 6px;font-size:14px;font-weight:700;color:var(--muted);}
+.scol ul,.scol ol{margin:0;padding-inline-start:20px;}
+.scol li{margin:0 0 6px;}
+.snone{margin:0;}
+.sqs{display:grid;}
+.sq{display:grid;grid-template-columns:220px minmax(0,1fr);gap:4px 16px;padding:10px 0;border-top:1px solid var(--chip-line);}
+.sq p{margin:0;}
+.sqa{font-weight:700;}
+.sstar{display:inline-block;margin-inline-start:8px;font-size:13px;font-weight:700;color:var(--accent);}
+.sfoot{margin:0;font-size:13px;color:var(--muted);}
+.copybuf{position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;}
+@media (max-width:760px){.scols{grid-template-columns:1fr;}.sq{grid-template-columns:1fr;}.sheet{padding:18px;}}
+@media print{
+  body.on-sheet .topbar,body.on-sheet .tabband,body.on-sheet footer,body.on-sheet .sheetscr>:not(.sheet){display:none !important;}
+  body.on-sheet,body.on-sheet main{background:#fff !important;margin:0 !important;padding:0 !important;max-width:none !important;}
+  body.on-sheet .sheet{border:0 !important;padding:0 !important;margin:0 !important;background:#fff !important;}
+  body.on-sheet .sheet *{color:#111 !important;background:transparent !important;border-color:#bbb !important;box-shadow:none !important;}
+  body.on-sheet .scols{grid-template-columns:repeat(3,minmax(0,1fr)) !important;}
+  body.on-sheet .sq{grid-template-columns:200px minmax(0,1fr) !important;}
+  body.on-sheet .sbest,body.on-sheet .sq,body.on-sheet .scol{break-inside:avoid;}
+}
+.rpbox .ex{margin:8px 0 0;}
+
+/* v2.2 worked examples in the debriefs */
+.exnote{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:4px 0 12px;font-size:14px;color:var(--muted);}
+.exbadge{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;border-radius:999px;padding:2px 10px;background:var(--icon-bg);color:var(--accent);}
+.exlens{display:block;margin-top:6px;font-size:13px;font-style:italic;color:#4A4F6A;}
+.dhead h4{margin:0;font-size:16px;line-height:1.25;}
+.exgrid{gap:10px;}
+.fold .qcard{margin-bottom:0;}
+
+/* v2.4 optional end */
+.optbadge{display:inline-block;vertical-align:middle;margin-inline-start:12px;font-family:var(--font-body,inherit);font-size:13px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;border-radius:999px;padding:3px 10px;background:var(--chip-bg);color:var(--muted);border:1px solid var(--chip-line);}
+.endnote{margin:0 0 16px;}
+@media print{.optbadge{display:none !important;}}
+/* ---------- knowledge check ---------- */
+.kc{padding:22px 24px;}
+.kctop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:0 0 6px;}
+.kctop .clabel{margin:0;}
+.kcdots{display:flex;gap:6px;margin:0;padding:0;list-style:none;}
+.kcdot{width:12px;height:12px;border-radius:50%;background:var(--chip-line);}
+.kcdot.right{background:var(--good);}
+.kcdot.wrong{background:var(--warn);}
+.kcdot.cur{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--accent);}
+.kcq{margin:6px 0 16px;font-size:21px;font-weight:600;line-height:1.35;}
+.kcopts{display:grid;gap:10px;}
+.kcopt{appearance:none;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:12px;row-gap:2px;width:100%;text-align:start;background:var(--surface);color:var(--ink);border:2px solid var(--chip-line);border-radius:14px;padding:10px 14px;min-height:56px;font-size:16px;line-height:1.4;}
+.kcopt:hover{border-color:var(--accent);}
+.kcopt[aria-disabled="true"]{cursor:default;}
+.kcopt[aria-disabled="true"]:hover{border-color:var(--chip-line);}
+.kcl{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--icon-bg);color:var(--accent);font-weight:700;}
+.kcopt.right,.kcopt.right:hover{border-color:var(--good);background:var(--good-bg);}
+.kcopt.wrong,.kcopt.wrong:hover{border-color:var(--warn);background:var(--warn-bg);}
+.kcm{grid-column:2;font-size:13px;font-weight:700;}
+.kcm.good{color:var(--good);}
+.kcm.bad{color:var(--warn);}
+.kcfb{margin-top:16px;border-radius:12px;padding:12px 16px;color:var(--ink);}
+.kcfb.good{background:var(--good-bg);border-inline-start:4px solid var(--good);}
+.kcfb.tip{background:var(--warn-bg);border-inline-start:4px solid var(--warn);}
+.kcfb p{margin:0 0 4px;}
+.kcfb p:last-child{margin:0;}
+.kcv{font-weight:700;}
+.kchint{margin:14px 0 0;color:var(--muted);font-size:15px;}
+.kcscore{margin:0 0 4px;font-size:18px;}
+.kcbig{font-family:var(--font-display);font-size:44px;font-weight:700;line-height:1;color:var(--accent);margin-inline-end:6px;}
+.kclist{margin:0;padding:0;list-style:none;display:grid;gap:12px;}
+.kcr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;}
+.kcri{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;font-weight:700;}
+.kcri.good{background:var(--good-bg);color:var(--good);}
+.kcri.bad{background:var(--warn-bg);color:var(--warn);}
+.kcr .btn.link.small{padding:2px 0;min-height:32px;}
+.kcgrp{margin:0 0 22px;}
+.kcgrp:last-child{margin:0;}
+.kcgh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;margin:0 0 12px;padding:0 0 6px;border-bottom:1px solid var(--chip-line);}
+.kcgh h3{margin:0;font-size:17px;font-weight:600;}
+.kcgs{font-size:14px;font-weight:600;color:var(--muted);}
+.kcgrp>.btn.small{margin-top:12px;}
 @media (prefers-reduced-motion: reduce){*{transition:none !important;}}
 .i-download{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.6v11.2M7.4 10.4 12 15l4.6-4.6M4.6 19.6h14.8'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.6v11.2M7.4 10.4 12 15l4.6-4.6M4.6 19.6h14.8'/%3E%3C/svg%3E");}
 a.theme-btn{text-decoration:none;}
@@ -560,13 +755,14 @@ a.theme-btn{text-decoration:none;}
       <p class="kicker">Earn commitment · Whiteboard activity</p>
       <div class="where" id="where">Welcome</div>
     </div>
+    <button type="button" class="theme-btn reset-btn" id="resetBtn" aria-label="Start over"><span class="ico i-reset" aria-hidden="true"></span><span class="tlabel">Start over</span></button>
     <a class="theme-btn dl-btn" id="dlBtn" href="index.html" download="CEDG-Earn-Commitment-Activity.html" hidden aria-label="Download this activity to use offline" title="Download this activity to use offline"><span class="ico i-download" aria-hidden="true"></span><span class="tlabel">Download</span></a>
     <button type="button" class="theme-btn" id="themeBtn" aria-label="Switch between light and dark mode"></button>
   </div>
   <div class="tabband"><div class="tabbar" id="tabs" role="tablist" aria-label="Activity sections"></div></div>
 </header>
 <main id="app" role="tabpanel" aria-live="off"></main>
-<footer><p class="ftag">CEDG · People. Places. Possibilities.</p><p>Based on the Microsoft AI Value Accelerator (AVA). Nothing you type is saved or sent. Closing or refreshing this page clears your notes.</p></footer>
+<footer><p class="ftag">CEDG · People. Places. Possibilities.</p><p>Based on the Microsoft AI Value Accelerator (AVA). Nothing you type is sent anywhere. Closing or refreshing this page clears your notes. If you want to keep them, copy or save your prep sheet at the end.</p><p class="ver">Version 2.4 · 29 December 2026</p></footer>
 
 <script>
 (function(){
@@ -635,9 +831,9 @@ var AREAS=[
 ];
 
 /* ---------- whiteboard version: state ---------- */
-var SCREENS=['start','cedg','p1','d1','p2','d2'];
-var WHERE={start:'Welcome',cedg:'Case study \u00B7 Meet CEDG',p1:'Part 1 \u00B7 Your whiteboard',d1:'Part 1 \u00B7 Debrief',p2:'Part 2 \u00B7 Discovery whiteboard',d2:'Part 2 \u00B7 Debrief'};
-function fresh(){return {screen:'start',who:null,picking:false,cares:[],hyp:[{t:'',tag:''},{t:'',tag:''},{t:'',tag:''}],learn:[],q:{},openIdeas:{},best:null,notes:{d1a:'',d1b:'',d2a:'',d2b:''},seen:{},stepsOpen:{},dirty:false,last:{},scroll:{}};}
+var SCREENS=['start','cedg','meet','p1','d1','p2','d2','kc','sheet'];
+var WHERE={start:'Welcome',cedg:'Case study \u00B7 Meet CEDG',meet:'Part 1 \u00B7 Meet your stakeholder',p1:'Part 1 \u00B7 Your whiteboard',d1:'Part 1 \u00B7 Debrief',p2:'Part 2 \u00B7 Discovery whiteboard',d2:'Part 2 \u00B7 Debrief',kc:'Wrap-up \u00B7 Knowledge check',sheet:'Wrap-up \u00B7 Your prep sheet'};
+function fresh(){return {screen:'start',kc:{i:0,ans:[],done:false},who:null,picking:false,cares:[{t:''}],hyp:[{t:'',tag:''}],learn:[{t:''}],q:{},openIdeas:{},openReply:{},best:null,notes:{d1a:'',d1b:'',d2a:'',d2b:''},seen:{},stepsOpen:{},dirty:false,last:{},scroll:{}};}
 var S=fresh();
 var app=document.getElementById('app');
 
@@ -728,14 +924,15 @@ function heroVisual(){
 }
 function scCedg(){
   return h('section',{class:'case'},
-    h('div',{class:'sect'},
+    h('div',{class:'casehead'},h('div',{class:'casehead-text'},h('div',{class:'sect'},
       h('p',{class:'eyebrow'},'Case study'),
       h('h2',{class:'display'},'Meet CEDG'),
       h('p',{class:'sub'},'A leading engineering and design group shaping more connected, sustainable communities.')),
     h('ul',{class:'stats'},
       h('li',{class:'stat'},ico('people'),h('div',null,h('b',null,'4,500'),h('span',null,'employees'))),
       h('li',{class:'stat'},ico('chart'),h('div',null,h('b',null,'$850M'),h('span',null,'annual revenue'))),
-      h('li',{class:'stat'},ico('pin'),h('div',null,h('b',null,'Seattle, WA'),h('span',null,'North America, Europe, Australia')))),
+      h('li',{class:'stat'},ico('pin'),h('div',null,h('b',null,'Seattle, WA'),h('span',null,'North America, Europe, Australia'))))),
+      h('div',{class:'casepic'},heroVisual())),
     h('div',{class:'grid3'},
       h('div',{class:'card'},
         head('building','What they do'),
@@ -754,7 +951,7 @@ function scCedg(){
         h('hr',{class:'divider'}),
         ilist([['house','4,000 residential units'],['building','Commercial & retail space'],['tree','Public parks'],['train','New transit hub'],['leaf','Low-carbon infrastructure']]),
         h('p',{class:'callout'},'Creating vibrant, sustainable communities for future generations.'))),
-    nav('start','p1','Next: Part 1 whiteboard','Back to start'));
+    nav('start','meet','Next: Meet your stakeholder','Back to start'));
 }
 
 
@@ -828,9 +1025,18 @@ function checkH(o){
   if(words(t)<5)return {k:'info',m:'Keep going: what may worry '+p.first+', and why?'};
   if(!/\b(because|since|given)\b/i.test(t))return {k:'info',m:'Add the \u201Cbecause\u201D. What makes you think so?'};
   if(!o.tag)return {k:'info',m:'Is your \u201Cbecause\u201D a fact from the profile, or your guess? Tap one.'};
-  return {k:'good',m:'Clear hypothesis, ready to test with '+p.first+'.'};
+  return {k:'good',m:'Clear hypothesis, ready to test with '+p.first+'.'+(S.hyp.filter(function(x){return (x.t||'').trim();}).length<2?' Aim for two or three.':'')};
 }
 function hasCare(t){return S.cares.some(function(o){return o.t.trim()===t;});}
+function hintToggle(key,text){
+  var lab=h('span',null),panel=h('div',{class:'ideas hint'},typeof text==='string'?h('p',{style:'margin:0'},text):text);
+  var btn=h('button',{type:'button',class:'btn link small hintbtn'},ico('bulb'),lab);
+  function sync(){var on=!!S.openIdeas[key];panel.hidden=!on;lab.textContent=on?'Hide hint':'Show a hint';btn.setAttribute('aria-expanded',on?'true':'false');}
+  btn.addEventListener('click',function(){S.openIdeas[key]=!S.openIdeas[key];sync();});
+  sync();
+  return {btn:btn,panel:panel};
+}
+function p1Hint(key,text){var t=hintToggle(key,text);return [h('div',{class:'hintrow'},t.btn),t.panel];}
 function boardP1(){
   var surface=h('div',{class:'wb-surface'},whoRow());
   if(!S.who||S.picking){
@@ -839,90 +1045,197 @@ function boardP1(){
   }
   var p=P();
   var cares=noteList(S.cares,'yellow','What '+p.first+' likely cares about','Likely cares about');
-  var caresIdeas=ideaChips('Ideas from '+p.first+'\u2019s profile',p.objectives,function(t,b){if(hasCare(t))return;cares.add(t);b.setAttribute('aria-pressed','true');},hasCare);
   var hypWrap=h('div',{class:'notes'}),hs=[];
-  S.hyp.forEach(function(o,i){
+  var addH=h('button',{type:'button',class:'addnote'},h('span',{class:'plus','aria-hidden':'true'},'+'),'Add a hypothesis');
+  function syncH(){
+    hs.forEach(function(x,i){x.num.textContent=(i+1)+'.';x.ta.setAttribute('aria-label','Hypothesis '+(i+1));x.grp.setAttribute('aria-label','Hypothesis '+(i+1)+': is your because a fact or a guess?');});
+    addH.hidden=S.hyp.length>=3;
+  }
+  function focusEnd(ta){try{ta.focus();if(ta.setSelectionRange)ta.setSelectionRange(ta.value.length,ta.value.length);}catch(e){}}
+  function mkH(o){
     var fb=h('div',{class:'fb','aria-live':'polite'});
-    var ta=stickyTA(o,'t','We think '+p.first+' may be worried about\u2026 because\u2026','Hypothesis '+(i+1)+(i===2?' (optional)':''),function(){fbEl(checkH(o),fb);});
+    var ta=stickyTA(o,'t','We think '+p.first+' may be worried about\u2026 because\u2026','Hypothesis',function(){fbEl(checkH(o),fb);});
     var fact=h('button',{type:'button',class:'tagb','aria-pressed':o.tag==='fact'?'true':'false'},'Fact');
     var guess=h('button',{type:'button',class:'tagb','aria-pressed':o.tag==='guess'?'true':'false'},'Guess');
     function setTag(v){o.tag=(o.tag===v?'':v);fact.setAttribute('aria-pressed',o.tag==='fact'?'true':'false');guess.setAttribute('aria-pressed',o.tag==='guess'?'true':'false');markDirty();fbEl(checkH(o),fb);}
     fact.addEventListener('click',function(){setTag('fact');});
     guess.addEventListener('click',function(){setTag('guess');});
+    var num=h('span',{class:'hnum','aria-hidden':'true'});
+    var grp=h('div',{class:'tagrow',role:'group'},h('span',null,'Fact or guess?'),fact,guess);
+    var x=h('button',{type:'button',class:'nx','aria-label':'Remove this hypothesis'},'\u00D7');
+    var el=h('div',null,h('div',{class:'sticky del pink hyp'},num,ta,grp,x),fb);
+    var rec={o:o,ta:ta,fb:fb,num:num,grp:grp,el:el};
+    x.addEventListener('click',function(){
+      var a=S.hyp.indexOf(o);if(a>-1)S.hyp.splice(a,1);
+      var b=hs.indexOf(rec);if(b>-1)hs.splice(b,1);
+      if(el.parentNode)el.parentNode.removeChild(el);
+      markDirty();syncH();try{addH.focus();}catch(e){}
+    });
     fbEl(checkH(o),fb);
-    hs.push({o:o,ta:ta,fb:fb});
-    hypWrap.appendChild(h('div',null,
-      h('div',{class:'sticky pink hyp'},h('span',{class:'hnum','aria-hidden':'true'},(i+1)+'.'),ta,
-        h('div',{class:'tagrow',role:'group','aria-label':'Hypothesis '+(i+1)+': is your because a fact or a guess?'},h('span',null,i===2?'Optional \u00B7 fact or guess?':'Fact or guess?'),fact,guess)),
-      fb));
-  });
+    return rec;
+  }
+  function addHyp(text){
+    if(S.hyp.length>=3)return null;
+    var o={t:text||'',tag:''};S.hyp.push(o);
+    var r=mkH(o);hs.push(r);hypWrap.insertBefore(r.el,addH);
+    syncH();markDirty();focusEnd(r.ta);return r;
+  }
+  S.hyp.forEach(function(o){var r=mkH(o);hs.push(r);hypWrap.appendChild(r.el);});
+  hypWrap.appendChild(addH);
+  addH.addEventListener('click',function(){addHyp('');});
+  syncH();
   var hypIdeas=ideaChips('Ideas from '+p.first+'\u2019s challenges',p.challenges,function(t){
+    var start='We think '+p.first+' may be worried about '+lc(t)+', because ';
     for(var i=0;i<hs.length;i++){var x=hs[i];if(!x.o.t.trim()){
-      x.o.t='We think '+p.first+' may be worried about '+lc(t)+', because ';x.ta.value=x.o.t;markDirty();fbEl(checkH(x.o),x.fb);
-      try{x.ta.focus();if(x.ta.setSelectionRange)x.ta.setSelectionRange(x.o.t.length,x.o.t.length);}catch(e){}
-      return;}}
+      x.o.t=start;x.ta.value=start;markDirty();fbEl(checkH(x.o),x.fb);focusEnd(x.ta);return;}}
+    addHyp(start);
   });
   var learn=noteList(S.learn,'blue','Something to learn or confirm','Still need to learn');
   surface.appendChild(h('div',{class:'wbcols'},
-    h('section',{class:'wbcol','aria-label':'Likely cares about'},h('h3',{class:'wbh'},'Likely cares about'),cares.el,caresIdeas),
-    h('section',{class:'wbcol','aria-label':'Hypotheses'},h('h3',{class:'wbh'},'Hypotheses (2\u20133)'),hypWrap,hypIdeas),
-    h('section',{class:'wbcol','aria-label':'Still need to learn'},h('h3',{class:'wbh'},'Still need to learn'),learn.el)));
+    h('section',{class:'wbcol','aria-label':'Likely cares about'},h('h3',{class:'wbh'},'Likely cares about'),h('p',{class:'colhint'},'From '+p.first+'\u2019s profile, in your own words.'),
+      p1Hint('p1cares','Start with '+p.first+'\u2019s core question and core objectives in the profile. What would '+p.first+' want to protect, improve or avoid this year?'),cares.el),
+    h('section',{class:'wbcol','aria-label':'Hypotheses'},h('h3',{class:'wbh'},'Hypotheses (2\u20133)'),
+      p1Hint('p1hyp',[h('p',null,'Pick one of the six outside pressures below. How could it affect what '+p.first+' cares about? Then add your \u201Cbecause\u201D.'),
+        h('ul',{class:'lensl hintl'},LENSES.map(function(L){return h('li',null,h('b',null,L.name),h('span',{class:'muted'},' \u00B7 '+L.tag));}))]),hypWrap,hypIdeas),
+    h('section',{class:'wbcol','aria-label':'Still need to learn'},h('h3',{class:'wbh'},'Still need to learn'),
+      p1Hint('p1learn','What would you need to confirm before you could test your hypotheses? Think about how things work today, who is involved and how '+p.first+' measures success.'),learn.el)));
   return h('div',{class:'wb'},surface);
 }
-function stepsPanel(key,items){
-  var wide=!!(window.matchMedia&&window.matchMedia('(min-width:1100px)').matches);
-  var d=h('details',{class:'stepsp'},h('summary',null,h('span',{class:'clabel sm'},'The three steps')),h('ol',{class:'three'},items));
-  d.open=S.stepsOpen[key]!==undefined?S.stepsOpen[key]:wide;
-  d.addEventListener('toggle',function(){S.stepsOpen[key]=!!d.open;});
+function stepsPanel(key,titles,items){
+  var tog=h('span',{class:'stog'});
+  var d=h('details',{class:'stepsp'},
+    h('summary',null,h('span',{class:'clabel sm'},'The three steps'),
+      h('span',{class:'ssum'},titles.map(function(t,i){return h('span',{class:'ss'},h('span',{class:'ssn','aria-hidden':'true'},String(i+1)),t);})),
+      tog),
+    h('ol',{class:'three'},items));
+  function sync(){tog.textContent=d.open?'Hide details':'Show details';}
+  d.open=S.stepsOpen[key]===true;sync();
+  d.addEventListener('toggle',function(){S.stepsOpen[key]=!!d.open;sync();});
   return d;
 }
 function stepItem(n,title,body){return h('li',null,h('span',{class:'tn','aria-hidden':'true'},n),h('div',null,h('b',null,title),body));}
 function profileBtn(label){return S.who?h('button',{type:'button',class:'btn small',onclick:function(e){openProfile(e&&(e.currentTarget||e.target));}},ico('search'),label):null;}
 function stepsP1(){
   var p=S.who?P():null,nm=p?p.first:'your stakeholder';
-  return stepsPanel('p1',[
+  return stepsPanel('p1',['Read and study','Think about what matters','Draft your point of view'],[
     stepItem('01','Read and study',[h('p',null,'Read the CEDG case study and '+(p?p.first+'\u2019s':'your stakeholder\u2019s')+' profile. Understand the context and the person.'),
       h('div',{class:'srow'},profileBtn('Read '+(p?p.first+'\u2019s':'the')+' profile'),h('button',{type:'button',class:'btn small',onclick:function(){goTab('cedg');}},ico('building'),'CEDG case study'))]),
     stepItem('02','Think about what matters',[h('ul',{class:'qs'},h('li',null,'What outside pressures may matter?'),h('li',null,'What does '+nm+' likely care about?'),h('li',null,'Where could friction show up for them?')),
       h('details',{class:'plain'},h('summary',null,'The six outside pressures'),h('ul',{class:'lensl'},LENSES.map(function(L){return h('li',null,h('b',null,L.name),h('br'),h('span',{class:'muted'},L.tag));})))]),
     stepItem('03','Draft your point of view on the whiteboard',[h('p',null,'Make sure you can explain:'),h('ul',{class:'qs'},h('li',null,'What '+nm+' likely cares about'),h('li',null,'2\u20133 hypotheses worth testing'),h('li',null,'What you still need to learn or confirm'))])]);
 }
-function outcome(t){return h('p',{class:'outcome'},ico('target'),h('span',null,t));}
+function outcome(t){return h('p',{class:'outcome'},ico('target'),h('span',null,h('b',null,'Expected outcome: '),t));}
 function scStart(){
   return h('section',null,
-    h('div',{class:'hero'},
-      h('div',{class:'hero-text'},
-        h('p',{class:'eyebrow'},'AI Tour activity'),
-        h('h2',{class:'hero-title'},'Prepare for your first CEDG executive meeting'),
-        h('p',{class:'lead',style:'margin-bottom:0'},'You\u2019ve landed a first meeting with a senior leader at CEDG. You\u2019re not playing them. You\u2019re the partner walking into their office, and you need a point of view worth their time.')),
-      heroVisual()),
+    h('div',{class:'hero hero1'},
+      heroVisual(),
+      h('div',{class:'startgrid'},
+        h('div',{class:'hero-text'},
+          h('p',{class:'eyebrow'},'AI Tour activity'),
+          h('h2',{class:'hero-title'},'Prepare for your first CEDG executive meeting'),
+          h('p',{class:'lead scenario'},'You\u2019re a Microsoft partner, and you\u2019ve landed a first meeting with a senior leader at CEDG. Before you walk into their office, you need a point of view worth their time.')),
+        h('div',{class:'card note before'},
+          head('flag','Before you start'),
+          h('ul',{class:'rules'},
+            h('li',null,'Work on your own.'),
+            h('li',null,'Your presenter will tell you when to start and stop.'),
+            h('li',null,'Nothing you type is sent anywhere, and closing or refreshing the page clears it. At the end, you can copy your work or save it as a PDF.'))))),
     h('div',{class:'card'},
-      head('compass','How it works'),
-      h('ol',{class:'parts'},
-        h('li',null,h('span',{class:'num'},'1'),h('div',null,h('b',null,'Prepare for executive engagement'),h('span',{class:'muted'},' \u00B7 about 12 minutes'),h('br'),'Fill in your whiteboard: what your stakeholder likely cares about, 2\u20133 hypotheses and what you still need to learn. Then pause for a short debrief.')),
-        h('li',null,h('span',{class:'num'},'2'),h('div',null,h('b',null,'Prepare to discover what matters'),h('span',{class:'muted'},' \u00B7 about 10 minutes'),h('br'),'Write one question for each of the five areas of the discovery whiteboard. Then pause for a short debrief.'))),
-      h('p',{class:'tabs-hint'},ico('compass'),h('span',null,'Use the tabs ',h('b',{class:'only-wide'},'at the top of the page'),h('b',{class:'only-narrow'},'at the bottom of the screen'),' to move between the CEDG case study and the two whiteboards. Your notes stay put when you switch.'))),
-    h('div',{class:'card note'},
-      h('ul',{class:'rules'},
-        h('li',null,'Work on your own.'),
-        h('li',null,'Nothing you type is saved or sent anywhere. Closing or refreshing this page clears it.'))),
+      head('compass','What you\u2019ll do'),
+      h('ol',{class:'parts tiles'},
+        h('li',null,h('span',{class:'num'},'1'),h('div',null,h('b',null,'Prepare for executive engagement'),h('span',{class:'ptime'},'About 20 minutes'),'Meet your stakeholder, then put your point of view on a whiteboard.')),
+        h('li',null,h('span',{class:'num'},'2'),h('div',null,h('b',null,'Prepare to discover what matters'),h('span',{class:'ptime'},'About 30 minutes'),'Write one question for each of the five areas of the discovery whiteboard.')),
+        h('li',null,h('span',{class:'num'},'3'),h('div',null,h('b',null,'Wrap-up'),h('span',{class:'ptime'},'About 5 minutes'),'A six-question knowledge check. Then, if you want to keep your work, copy or save your prep sheet.'))),
+      h('p',{class:'muted small',style:'margin:14px 0 0'},'The whole activity takes about an hour, with your presenter guiding each part.')),
     nav(null,'cedg','Next: Meet CEDG'));
+}
+function tabsHint(){
+  return h('p',{class:'tabs-hint'},ico('compass'),h('span',null,'Use the tabs ',h('b',{class:'only-wide'},'at the top of the page'),h('b',{class:'only-narrow'},'at the bottom of the screen'),' to move between the CEDG case study, the two whiteboards and the wrap-up. Your notes stay put when you switch.'));
+}
+/* ---------- Part 1, step 1: meet your stakeholder ---------- */
+function profileInline(p){
+  return h('div',{class:'mprof'},
+    h('h3',{class:'minih',id:'meetProfile',tabindex:'-1'},p.first+'\u2019s profile'),
+    h('div',{class:'card'},
+      h('div',{class:'phead'},h('img',{src:IMG[p.key],alt:''}),
+        h('div',null,h('p',{class:'display mpname'},p.name),h('div',{class:'muted'},p.title+' \u00B7 CEDG'),h('span',{class:'tag'},p.lens))),
+      h('p',{style:'margin:0'},p.about),
+      h('hr',{class:'divider'}),
+      h('p',{class:'clabel sm'},'Their core question'),
+      h('p',{class:'coreq'},'\u201C'+p.coreQ+'\u201D')),
+    h('div',{class:'grid2'},
+      h('div',{class:'card'},head('target','Core objectives'),blist(p.objectives)),
+      h('div',{class:'card'},head('hardhat','Primary challenges'),blist(p.challenges))),
+    h('div',{class:'card'},
+      head('chat','Questions on '+p.first+'\u2019s mind'),
+      h('div',{class:'erc'},
+        h('div',null,h('b',null,'Economics'),p.erc[0]),
+        h('div',null,h('b',null,'Risk'),p.erc[1]),
+        h('div',null,h('b',null,'Control'),p.erc[2]))),
+    h('div',{class:'grid2'},
+      h('div',{class:'card'},head('chart','How '+p.first+' measures success'),h('div',{class:'chips'},p.kpis.map(function(o){return chipS(o);}))),
+      h('div',{class:'card'},head('people','Works closely with'),h('div',{class:'chips'},p.works.map(function(o){return chipS(o);})))));
+}
+function scMeet(){
+  var p=S.who?P():null,choosing=!p||S.picking;
+  function showProfile(){
+    render();window.scrollTo(0,0);
+    var m=app.querySelector('.mprof'),t=m&&m.children[0];
+    if(t){try{t.focus({preventScroll:true});}catch(e){t.focus();}}
+  }
+  var grid=h('div',{class:'people',role:'group','aria-label':'Choose who you\u2019re meeting'});
+  ORDER.forEach(function(k){
+    var q=PEOPLE[k],on=S.who===k;
+    grid.appendChild(h('button',{type:'button',class:'person','aria-pressed':on?'true':'false',onclick:function(){
+        S.who=k;S.picking=false;markDirty();showProfile();}},
+      h('img',{src:IMG[k],alt:''}),
+      h('span',{class:'pname'},q.name),
+      h('span',{class:'ptitle'},q.title),
+      h('span',null,h('span',{class:'tag'},q.lens)),
+      h('span',{class:'quote'},'\u201C'+q.coreQ+'\u201D'),
+      h('span',{class:'pgo'},on?'\u2713 Keep '+q.first:'Meet '+q.first)));
+  });
+  if(choosing){
+    return h('section',null,
+      h('div',{class:'wbintro'},h('h2',null,'Meet your stakeholder'),
+        h('p',{class:'lead'},'You have a first meeting with one CEDG leader. Choose who you\u2019re meeting. Their profile opens next.')),
+      h('p',{class:'meet-tip'},ico('bulb'),h('span',null,'Not sure who to pick? Choose Priya, the CFO from the session.')),
+      grid,
+      h('div',{class:'nav'},h('button',{type:'button',class:'btn',onclick:function(){go('cedg');}},'Back to CEDG'),h('span',{class:'spacer'}),h('span',{class:'counter'},'Choose a stakeholder to continue')));
+  }
+  return h('section',null,
+    h('div',{class:'wbintro'},h('h2',null,'Meet your stakeholder')),
+    h('div',{class:'meetchosen'},
+      h('img',{src:IMG[p.key],alt:''}),
+      h('div',{class:'mcwho'},h('span',{class:'mclabel'},'You\u2019re meeting'),h('b',null,p.name),h('span',{class:'muted'},p.title)),
+      h('span',{class:'spacer'}),
+      h('button',{type:'button',class:'btn link small',onclick:function(){S.picking=true;refresh();}},'Change stakeholder')),
+    h('p',{class:'readcue'},ico('search'),h('span',null,h('b',null,'Read '+p.first+'\u2019s profile before you start. '),'Look for '+p.first+'\u2019s core question, objectives and challenges. You\u2019ll use them on your whiteboard.')),
+    profileInline(p),
+    tabsHint(),
+    nav('cedg','p1','Next: Start my whiteboard','Back to CEDG'));
 }
 function scP1(){
   var p=S.who?P():null;
   return h('section',null,
     h('div',{class:'wbintro'},h('h2',null,'Prepare for executive engagement'),
       h('p',{class:'lead'},'On your own, prepare for your first meeting with '+(p?p.name+', '+p.role+' at CEDG':'one CEDG stakeholder')+'. Put your point of view on the whiteboard.')),
-    h('div',{class:'wbwrap'},boardP1(),stepsP1()),
-    outcome('Expected outcome: a point of view you will bring to '+(p?p.first:'your stakeholder')+'.'),
-    nav('cedg','d1','Finished? Go to the debrief','Back to CEDG'));
+    outcome('a point of view you will bring to '+(p?p.first:'your stakeholder')+'.'),
+    h('div',{class:'wbwrap'},stepsP1(),boardP1()),
+    nav('meet','d1','Finished? Go to the debrief','Back to '+(p?p.first+'\u2019s profile':'your stakeholder')));
 }
-function pauseBanner(){
-  return h('div',{class:'pause',role:'note'},h('span',{class:'icirc'},ico('chat')),
-    h('div',null,h('p',{class:'pt'},'Pause here for the debrief'),h('p',{class:'ps'},'Your presenter will lead a short discussion. Be ready to share.')));
+function debriefHead(n,msg,qs){
+  return h('div',{class:'pause',role:'note'},
+    h('h2',{class:'pt'},'Pause: Part '+n+' debrief'),
+    h('p',{class:'ps'},msg),
+    h('ol',{class:'dql'},qs.map(function(q,k){return h('li',null,h('span',{class:'dqn','aria-hidden':'true'},String(k+1)),h('span',null,q));})));
 }
-function dq(n,q,extra){return h('div',{class:'dq'},h('span',{class:'dn','aria-hidden':'true'},n),h('div',null,h('h3',{class:'dqt'},h('span',{class:'sr'},'Question '+Number(n)+': '),q),extra||null));}
-function noteSticky(key,label){return h('div',null,h('p',{class:'dnl'},label),h('div',{class:'sticky yellow'},stickyTA(S.notes,key,'Jot a note (optional)',label)));}
+function foldWB(key,label,body){
+  var d=h('details',{class:'fold'},h('summary',null,label),body);
+  d.open=S.stepsOpen[key]===true;
+  d.addEventListener('toggle',function(){S.stepsOpen[key]=!!d.open;});
+  return d;
+}
 function miniP1(){
   if(!S.who)return h('p',{class:'muted'},'Choose a stakeholder and fill in your Part 1 whiteboard first.');
   var p=P();
@@ -934,18 +1247,144 @@ function miniP1(){
     h('div',{class:'wbwho'},h('span',{class:'wblabel'},'Stakeholder:'),h('img',{src:IMG[p.key],alt:''}),h('span',{class:'wbname'},h('b',null,p.name),h('span',null,p.title))),
     h('div',{class:'wbcols'},col('Likely cares about',cares),col('Hypotheses (2\u20133)',hyps),col('Still need to learn',learn))));
 }
+/* ---------- worked examples for the debriefs (illustrative, written from the profiles) ---------- */
+var EXAMPLE={
+ priya:{
+  cares:['Protecting margin on Ironbridge, one engagement at a time','Seeing financial risk early enough to act, not after the fact'],
+  hyp:[{t:'We think Priya may be worried that scope changes on Ironbridge will erode margin before finance sees them, because her profile says scope changes happen before the financial impact is understood.',tag:'fact'},
+   {t:'We think Priya may be worried that slow billing on Ironbridge will tie up more cash than usual, because money stuck in unbilled work costs more when interest rates rise.',tag:'guess',lens:'Macroeconomic shifts'}],
+  learn:['How change orders are approved and priced today, and how long that takes','How long it takes to get from a finished milestone to an invoice paid'],
+  q:{objectives:'What would make Ironbridge a financial success for CEDG in your eyes?',
+   challenges:'Where does the time go between finishing a piece of work and getting paid for it?',
+   opportunities:'What would you like your finance team to spend less time on, and more time on?',
+   risks:'What could get in the way of seeing Ironbridge\u2019s financial position early and accurately?',
+   success:'Six months into Ironbridge, which numbers would tell you this was worth the effort?'},
+  heard:{objectives:'Protect margin on Ironbridge. Catch margin erosion before the team has already acted.',
+   challenges:'Documenting, approving, invoicing and getting paid takes longer than it should.',
+   opportunities:'Less time on manual WIP review, more time spotting financial risk early.',
+   risks:'Delivery and finance systems are disconnected. Complex contracts mean setup errors show up late. Needs to trust the numbers first.',
+   success:'Project margin variance, cost-to-complete accuracy and billing cycle time.'}},
+ james:{
+  cares:['Delivering more complex work without adding people at the same rate','Keeping senior specialists on the work only they can do'],
+  hyp:[{t:'We think James may be worried that Ironbridge will stretch scarce specialists too thin across other projects, because his profile names a shortage of specialized engineering talent.',tag:'fact'},
+   {t:'We think James may be worried about keeping experienced engineers through Ironbridge, because competitors winning similar projects will be hiring the same specialists.',tag:'guess',lens:'Competitive pressure'}],
+  learn:['How staffing decisions are made today, and who makes them','Which delivery measures James reviews each week, and where they come from'],
+  q:{objectives:'What do you want Ironbridge to prove about how CEDG delivers?',
+   challenges:'Where do your senior specialists spend time that you would rather they spent elsewhere?',
+   opportunities:'What would you like to see across practices that is hard to see today?',
+   risks:'What would any change to how your teams deliver need to take into account?',
+   success:'How would you know, a year from now, that delivery is scaling well?'},
+  heard:{objectives:'Use Ironbridge to learn how to scale delivery, not just survive one big project.',
+   challenges:'Senior people pulled into coordination instead of the work only they can do.',
+   opportunities:'See capacity and delivery risk across practices, so staffing stops being a weekly scramble.',
+   risks:'Short of specialized engineers. Delivery practices vary, so any change must fit how each practice works.',
+   success:'Time-to-staff, billable utilization and senior technical time spent on admin.'}},
+ bob:{
+  cares:['Delivering Ironbridge on schedule and budget without heroic effort','Keeping the client confident about progress, risks and decisions'],
+  hyp:[{t:'We think Bob may be worried that slow decisions and approvals will put Ironbridge milestones at risk, because his profile lists slow decisions and approvals as a challenge.',tag:'fact'},
+   {t:'We think Bob may be worried that new rules or standards could add approval steps partway through Ironbridge, because a project this long is likely to outlast today\u2019s regulations.',tag:'guess',lens:'Regulatory change'}],
+  learn:['How RFIs and decisions are tracked today, and how long they stay open','What the client expects to see in progress reports, and how often'],
+  q:{objectives:'What does a successful Ironbridge look like for you and for the client?',
+   challenges:'Where does coordination across disciplines take the most time today?',
+   opportunities:'What would your project teams do more of if coordination took less time?',
+   risks:'What happens across the project when a design changes late?',
+   success:'Which measures would show you that projects are running without the heroics?'},
+  heard:{objectives:'Give major clients consistent visibility of project status, risks and decisions.',
+   challenges:'Twenty disciplines: hard to keep everyone on the right information and know who is waiting on whom.',
+   opportunities:'Less time confirming which model, document or decision is current, more time resolving issues.',
+   risks:'A design change ripples across engineering, approvals, schedule and cost. Quality and compliance are non-negotiable.',
+   success:'RFI cycle time, decision turnaround, rework and client satisfaction.'}}
+};
+function exNote(t){return h('p',{class:'exnote'},h('span',{class:'exbadge'},'Example'),h('span',null,t));}
+function exNone(){return h('p',{class:'muted',style:'margin:0'},'Choose a stakeholder in Part 1 to see an example.');}
+function exampleP1(){
+  if(!S.who)return exNone();
+  var p=P(),e=EXAMPLE[p.key];
+  function col(title,items){return h('div',{class:'wbcol'},h('p',{class:'wbh'},title),h('div',{class:'notes'},items));}
+  return h('div',null,
+    exNote('One good point of view for '+p.first+', not the only one. Written for this activity from '+p.first+'\u2019s profile.'),
+    h('div',{class:'wb mini'},h('div',{class:'wb-surface'},h('div',{class:'wbcols'},
+      col('Likely cares about',e.cares.map(function(t){return h('div',{class:'sticky ro yellow'},t);})),
+      col('Hypotheses (2\u20133)',e.hyp.map(function(x){return h('div',{class:'sticky ro pink'},x.t,h('span',{class:'badge '+x.tag},x.tag==='fact'?'Fact':'Guess'),x.lens?h('span',{class:'exlens'},'Outside pressure: '+x.lens):null);})),
+      col('Still need to learn',e.learn.map(function(t){return h('div',{class:'sticky ro blue'},t);}))))));
+}
+function exampleQs(){
+  if(!S.who)return exNone();
+  var p=P(),e=EXAMPLE[p.key];
+  return h('div',null,
+    exNote('One good set of questions for '+p.first+', not the only one. Open, one question at a time, and no product named.'),
+    h('div',{class:'card qcard'},AREAS.map(function(a){return h('div',{class:'qrow'},h('div',{class:'qtext'},h('div',{class:'qarea'},a.name),h('div',null,e.q[a.id])));})));
+}
+function exampleAfter(){
+  if(!S.who)return exNone();
+  var p=P(),e=EXAMPLE[p.key];
+  return h('div',null,
+    exNote('What you might capture after a good discovery conversation with '+p.first+', based on the replies on the Part 2 whiteboard.'),
+    h('div',{class:'wb mini'},h('div',{class:'wb-surface'},h('div',{class:'dgrid exgrid'},AREAS.map(function(a){
+      return h('section',{class:'darea da-'+a.id,'aria-label':a.name},
+        h('div',{class:'dhead'},h('h4',null,a.name),h('span',{class:'dico','aria-hidden':'true'},ico(AICON[a.id]))),
+        h('div',{class:'sticky ro yellow'},e.heard[a.id]));
+    })))));
+}
 function scD1(){
   var p=S.who?P():null,nm=p?p.first:'your stakeholder';
   return h('section',null,
-    pauseBanner(),
-    h('h2',null,'Activity debrief: prepare for executive engagement'),
-    h('div',{class:'dqs'},
-      dq('01','What did you notice about preparing from the outside in?'),
-      dq('02','What would you now ask '+nm+' instead of assume?')),
-    h('div',{class:'dnotes'},noteSticky('d1a','What surprised you?'),noteSticky('d1b','What changed in your thinking?')),
-    h('h3',{class:'minih'},'Your whiteboard to share'),
-    miniP1(),
+    debriefHead(1,'Your presenter will ask a few people to share.',[
+      'What did you notice about preparing from the outside in?',
+      'What would you now ask '+nm+' instead of assume?']),
+    foldWB('d1wb','Show my whiteboard',miniP1()),
+    foldWB('d1ex','Compare with an example point of view',exampleP1()),
     nav('p1','p2','Go to Part 2','Back to my whiteboard'));
+}
+/* ---------- Part 2: how the stakeholder might reply ---------- */
+var REPLY={
+ priya:{
+  objectives:'Protecting margin on Ironbridge. I do not want margin erosion discovered after the team has already acted.',
+  challenges:'We can deliver the work, but getting everything documented, approved, invoiced and paid can take longer than it should.',
+  opportunities:'I\u2019d like my team spending less time on manual WIP review, and more time spotting financial risk early enough to act.',
+  risks:'Our project delivery and finance systems are disconnected, and the contract structure is complex enough that setup errors can show up late. I\u2019d need to trust the numbers first.',
+  success:'I\u2019d look at project margin variance, cost-to-complete accuracy and billing cycle time. If those move, it was worth it.'},
+ james:{
+  objectives:'Ironbridge should teach us how to scale delivery, not just how to survive one big project.',
+  challenges:'Senior people keep getting pulled into coordination work instead of the work only they can do.',
+  opportunities:'I\u2019d like to see capacity and delivery risk across practices, not one team at a time, so staffing stops being a weekly scramble.',
+  risks:'We\u2019re short of specialized engineering talent, and delivery practices vary across teams. Anything new has to fit how each practice really works.',
+  success:'Time-to-staff, billable utilization and how much senior technical time goes on admin. If those improve, I\u2019ll know it\u2019s working.'},
+ bob:{
+  objectives:'Our major clients expect greater visibility into project status, risks and decisions, and we need to deliver that consistently.',
+  challenges:'With twenty different disciplines involved, keeping everyone working from the right information and knowing who\u2019s waiting on whom is a challenge.',
+  opportunities:'I\u2019d like the team to spend less time confirming which model, document or decision is current, and more time resolving issues quickly.',
+  risks:'A design change can create consequences across engineering, approvals, schedule and cost. And quality, compliance and professional accountability aren\u2019t negotiable.',
+  success:'RFI cycle time, decision turnaround, rework and client satisfaction. If those improve, we\u2019re delivering without the heroics.'}
+};
+var WEAK={
+ closed:{r:'Yes, to some extent.',e:'A yes or no gives you very little to work with.'},
+ leading:{r:'I wouldn\u2019t put it quite like that.',e:'A question that assumes the answer can put people on the defensive.'},
+ solution:{r:'We\u2019re not looking at tools yet. I\u2019d rather you understood how we work first.',e:'Leading with technology jumps to products before you understand the problem.'},
+ double:{r:'Which one would you like me to answer first?',e:'Two questions at once usually get half an answer.'},
+ long:{r:'Sorry, could you say that again? What exactly are you asking?',e:'Long questions are hard to follow in a live conversation.'}
+};
+/* same order of checks as checkQuestion(), so the reply always matches the feedback */
+function replyKind(t,a){
+  t=(t||'').trim();
+  if(words(t)<4)return null;
+  for(var i=0;i<a.starters.length;i++){if(norm(a.starters[i])===norm(t))return 'starter';}
+  if((t.match(/\?/g)||[]).length>1)return 'double';
+  if(SOLUTION_RE.test(t))return 'solution';
+  if(LEADING_RE.test(t))return 'leading';
+  if(CLOSED_RE.test(t))return 'closed';
+  if(words(t)>32)return 'long';
+  if(OPEN_RE.test(t)||ANYWH_RE.test(t))return 'open';
+  return 'unclear';
+}
+function replyEl(p,a){
+  var k=replyKind(S.q[a.id],a);if(!k)return null;
+  var w=WEAK[k],said=w?w.r:REPLY[p.key][a.id];
+  var eff=w?w.e:(k==='open'?p.first+' is telling you something new you can build on. That\u2019s what a good open question does.':
+    (k==='starter'?'A useful answer. Tailor the question to '+p.first+' and it will feel more like a real conversation.':'You got an answer. Read your question aloud: is it clear and open?'));
+  return h('div',{class:'reply '+(k==='open'?'good':(w?'weak':'mid'))},
+    h('img',{src:IMG[p.key],alt:''}),
+    h('div',null,h('p',{class:'rwho'},p.first+' might say:'),h('p',{class:'rq'},'\u201C'+said+'\u201D'),h('p',{class:'reff'},eff)));
 }
 function boardP2(count){
   var surface=h('div',{class:'wb-surface'},whoRow());
@@ -956,30 +1395,41 @@ function boardP2(count){
   var p=P(),grid=h('div',{class:'dgrid'});
   AREAS.forEach(function(a){
     var fb=fbEl(checkQuestion(S.q[a.id],a));
-    var ta=stickyTA(S.q,a.id,'Your question for '+p.first,a.name+': your question',function(v){fbEl(checkQuestion(v,a),fb);count();});
-    var ideas=h('div',{class:'ideas',hidden:!S.openIdeas[a.id]},
-      h('p',null,a.hint(p)),
-      h('p',null,'Starter questions. Tap one, then make it your own:'),
-      h('div',{class:'chips'},a.starters.map(function(s){return h('button',{type:'button',class:'chip sm',onclick:function(){if(ta.value.trim()&&ta.value.trim()!==s&&!window.confirm('Replace your question with this starter?'))return;ta.value=s;S.q[a.id]=s;markDirty();fbEl(checkQuestion(s,a),fb);count();try{ta.focus();}catch(e){}}},s);})));
-    var tog=h('button',{type:'button',class:'btn link small','aria-expanded':S.openIdeas[a.id]?'true':'false'},S.openIdeas[a.id]?'Hide ideas':'Need an idea?');
-    tog.addEventListener('click',function(){S.openIdeas[a.id]=!S.openIdeas[a.id];ideas.hidden=!S.openIdeas[a.id];tog.textContent=S.openIdeas[a.id]?'Hide ideas':'Need an idea?';tog.setAttribute('aria-expanded',S.openIdeas[a.id]?'true':'false');});
+    var ht=hintToggle(a.id,a.hint(p)),nudge=ht.panel,tog=ht.btn;
+    var exLock=h('span',{class:'exlock'},'Write your question to hear '+p.first+'\u2019s reply.');
+    var rpBox=h('div',{class:'rpbox'}),rpLab=h('span',null);
+    var rpTog=h('button',{type:'button',class:'btn link small rpbtn'},ico('chat'),rpLab);
+    function exSync(){
+      var can=words(S.q[a.id]||'')>=4;
+      if(!can)S.openReply[a.id]=false;
+      rpTog.hidden=!can;exLock.hidden=can;
+      var on=can&&!!S.openReply[a.id];
+      rpLab.textContent=on?'Hide reply':'Hear '+p.first+'\u2019s reply';rpTog.setAttribute('aria-expanded',on?'true':'false');
+      rpBox.textContent='';rpBox.hidden=!on;
+      if(on){var r=replyEl(p,a);if(r)rpBox.appendChild(r);
+        rpBox.appendChild(h('div',{class:'ideas ex'},h('p',null,'Other ways to ask:'),h('ul',{class:'exlist'},a.starters.map(function(x){return h('li',null,x);}))));}
+    }
+    rpTog.addEventListener('click',function(){S.openReply[a.id]=!S.openReply[a.id];exSync();});
+    var ta=stickyTA(S.q,a.id,'Your question for '+p.first,a.name+': your question',function(v){S.openReply[a.id]=false;fbEl(checkQuestion(v,a),fb);count();exSync();});
+    exSync();
     grid.appendChild(h('section',{class:'darea da-'+a.id,'aria-label':a.name},
       h('div',{class:'dhead'},h('h3',null,a.name),h('span',{class:'dico','aria-hidden':'true'},ico(AICON[a.id]))),
       h('p',{class:'ddef'},a.def),
-      h('div',{class:'sticky yellow'},ta),fb,tog,ideas));
+      h('div',{class:'sticky yellow'},ta),fb,
+      h('div',{class:'idrow'},tog,rpTog,exLock),rpBox,nudge));
   });
   surface.appendChild(grid);
   return h('div',{class:'wb'},surface);
 }
 function stepsP2(){
   var p=S.who?P():null,nm=p?p.first:'your stakeholder';
-  return stepsPanel('p2',[
+  return stepsPanel('p2',['Review your preparation','Turn your point of view into questions','Draft your questions'],[
     stepItem('01','Review your preparation',[h('p',null,'Look back at the profile and your Part 1 whiteboard:'),
       h('ul',{class:'qs'},h('li',null,'What does '+nm+' likely care about?'),h('li',null,'What challenges or pressures might they face?'),h('li',null,'What do you still need to learn?')),
       h('div',{class:'srow'},profileBtn('Read '+(p?p.first+'\u2019s':'the')+' profile')),
       h('details',{class:'plain'},h('summary',null,'Show my Part 1 whiteboard'),miniP1())]),
     stepItem('02','Turn your point of view into questions',[h('p',null,'Use the five areas to guide your thinking. Which questions would uncover objectives, reveal friction, or surface opportunities, risks and measures of success?')]),
-    stepItem('03','Draft your questions',[h('p',null,'One question for each area.'),h('ul',{class:'qs'},h('li',null,'Keep them simple, open and conversational'),h('li',null,'Tailor them to '+nm),h('li',null,'Avoid assuming a problem or suggesting a solution'))])]);
+    stepItem('03','Draft your questions',[h('p',null,'One question for each area.'),h('ul',{class:'qs'},h('li',null,'Keep them simple, open and conversational'),h('li',null,'Tailor them to '+nm),h('li',null,'Avoid assuming a problem or suggesting a solution'),h('li',null,'Test each one with \u201CHear '+nm+'\u2019s reply\u201D'))])]);
 }
 function p1Any(){function f(o){return o.t.trim();}return S.cares.some(f)||S.hyp.some(f)||S.learn.some(f);}
 function scP2(){
@@ -993,21 +1443,14 @@ function scP2(){
     nudge,
     h('div',{class:'wbintro'},h('h2',null,'Prepare to discover what matters'),
       h('p',{class:'lead'},'Sarah Whitman, CEDG\u2019s executive sponsor, has opened the doors. Your discovery meeting with '+(p?p.first:'your stakeholder')+' is booked. Write one question for each of the five areas on the discovery whiteboard.')),
-    h('div',{class:'wbwrap'},boardP2(count),stepsP2()),
-    outcome('Expected outcome: one discovery question for each of the five areas.'),
+    outcome('one discovery question for each of the five areas.'),
+    h('div',{class:'wbwrap'},stepsP2(),boardP2(count)),
     h('div',{class:'nav'},h('button',{type:'button',class:'btn',onclick:function(){go('d1');}},'Back'),h('span',{class:'spacer'}),counter,
       h('button',{type:'button',class:'btn primary',onclick:function(){go('d2');}},'Finished? Go to the debrief')));
 }
 function scD2(){
   var p=S.who?P():null,nm=p?p.first:'your stakeholder';
-  var bestBox=h('div'),checkBox=h('div');
-  function drawCheck(){
-    checkBox.textContent='';
-    if(!p||!S.best||!(S.q[S.best]||'').trim()){checkBox.appendChild(h('p',{class:'muted small',style:'margin:0'},'Pick your best opener to see a quick check.'));return;}
-    var a=AREAS.filter(function(x){return x.id===S.best;})[0];
-    checkBox.appendChild(h('p',{class:'coreq',style:'margin-top:0'},'\u201C'+S.q[S.best].trim()+'\u201D'));
-    checkBox.appendChild(fbEl(checkQuestion(S.q[S.best],a)));
-  }
+  var bestBox=h('div');
   function drawBest(focusId){
     bestBox.textContent='';
     if(!p){bestBox.appendChild(h('p',{class:'muted',style:'margin:0'},'Fill in the discovery whiteboard first.'));return;}
@@ -1015,29 +1458,220 @@ function scD2(){
     var rows=AREAS.map(function(a){
       var t=(S.q[a.id]||'').trim();
       var star=t?h('button',{type:'button',class:'star','aria-pressed':S.best===a.id?'true':'false'},S.best===a.id?'\u2605 Best opener':'\u2606 Pick'):null;
-      if(star){stars[a.id]=star;star.addEventListener('click',function(){S.best=(S.best===a.id?null:a.id);markDirty();drawBest(a.id);drawCheck();});}
+      if(star){stars[a.id]=star;star.addEventListener('click',function(){S.best=(S.best===a.id?null:a.id);markDirty();drawBest(a.id);});}
       return h('div',{class:'qrow'},h('div',{class:'qtext'},h('div',{class:'qarea'},a.name),t?h('div',null,t):emptyNote()),star);
     });
     bestBox.appendChild(h('div',{class:'card qcard'},rows));
     if(focusId&&stars[focusId]){try{stars[focusId].focus();}catch(e){}}
   }
-  drawBest();drawCheck();
+  drawBest();
   return h('section',null,
-    pauseBanner(),
-    h('h2',null,'Activity debrief: prepare to discover what matters'),
-    h('div',{class:'dqs'},
-      dq('01','Share one question you think would open the best conversation with '+nm+', and why.',bestBox),
-      dq('02','Does the question invite '+nm+' to think, or subtly push them toward an answer?',checkBox)),
-    h('div',{class:'dnotes'},noteSticky('d2a','What surprised you?'),noteSticky('d2b','Reflect on your results')),
-    p?h('div',{class:'card'},h('details',{class:'plain'},
-      h('summary',null,'Bonus: what '+p.first+' might tell you'),
-      h('p',{class:'muted small'},'Here is what '+p.first+' might say in a real discovery meeting. Would your questions draw it out?'),
-      h('ul',{class:'hear'},p.hear.map(function(q){return h('li',null,'\u201C'+q+'\u201D');})),
-      h('p',{style:'margin:12px 0 0'},h('b',null,'Measures '+p.first+' may care about: '),p.measures))):null,
+    debriefHead(2,'Your presenter will ask a few people to share. Pick your best opener below so you\u2019re ready.',[
+      'Share one question you think would open the best conversation with '+nm+', and why.',
+      'Does the question invite '+nm+' to think, or subtly push them toward an answer?']),
+    h('h3',{class:'minih'},'Your questions'),
+    bestBox,
+    foldWB('d2ex','Compare with example questions',exampleQs()),
+    foldWB('d2wb','See what '+nm+'\u2019s whiteboard could look like after the meeting',exampleAfter()),
     h('div',{class:'nav'},
       h('button',{type:'button',class:'btn',onclick:function(){go('p2');}},'Back to my whiteboard'),
       h('span',{class:'spacer'}),
-      h('button',{type:'button',class:'btn',onclick:function(){if(window.confirm('Start over? This clears everything you typed.')){S=fresh();go('start');}}},'Start over')));
+      h('button',{type:'button',class:'btn primary',onclick:function(){go('kc');}},'Next: knowledge check')));
+}
+
+/* ---------- take-away prep sheet ---------- */
+function filled(arr){return arr.map(function(o){return (o.t||'').trim();}).filter(function(t){return !!t;});}
+function bestArea(){var b=null;AREAS.forEach(function(a){if(S.best===a.id&&(S.q[a.id]||'').trim())b=a;});return b;}
+function todayStr(){try{return new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});}catch(e){return '';}}
+function sheetText(){
+  var p=P(),L=[],b=bestArea(),d=todayStr();
+  function block(title,items,numbered){L.push('',title);if(!items.length)L.push('- Not filled in yet');items.forEach(function(t,i){L.push((numbered?(i+1)+'. ':'- ')+t);});}
+  L.push('CEDG EXECUTIVE MEETING PREP','Stakeholder: '+p.name+', '+p.title,'Their core question: \u201C'+p.coreQ+'\u201D');
+  if(b)L.push('','My best opener ('+b.name+')',S.q[b.id].trim());
+  L.push('','PART 1: MY POINT OF VIEW');
+  block('Likely cares about',filled(S.cares),false);
+  block('Hypotheses',S.hyp.filter(function(o){return (o.t||'').trim();}).map(function(o){return o.t.trim()+(o.tag?' ('+(o.tag==='fact'?'Fact':'Guess')+')':'');}),true);
+  block('Still need to learn',filled(S.learn),false);
+  L.push('','PART 2: MY DISCOVERY QUESTIONS');
+  AREAS.forEach(function(a){L.push('',a.name+(b&&b.id===a.id?' (best opener)':''),(S.q[a.id]||'').trim()||'Not filled in yet');});
+  L.push('','Prepared in the CEDG whiteboard activity'+(d?', '+d:'')+'.');
+  return L.join('\n');
+}
+function copyText(t,done){
+  function fallback(){
+    var ok=false,ta=h('textarea',{readonly:'','aria-hidden':'true',tabindex:'-1',class:'copybuf'});
+    ta.value=t;document.body.appendChild(ta);
+    try{ta.select();ok=!!(document.execCommand&&document.execCommand('copy'));}catch(e){ok=false;}
+    if(ta.parentNode)ta.parentNode.removeChild(ta);
+    done(ok);
+  }
+  try{
+    if(typeof navigator!=='undefined'&&navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){done(true);},fallback);return;
+    }
+  }catch(e){}
+  fallback();
+}
+function printSheet(){
+  if(typeof window.print!=='function')return;
+  var t=document.title;
+  document.title='CEDG meeting prep - '+P().name;
+  function end(){document.title=t;if(window.removeEventListener)window.removeEventListener('afterprint',end);}
+  window.addEventListener('afterprint',end);
+  window.print();
+}
+function scol(title,body){return h('div',{class:'scol'},h('h5',null,title),body);}
+function slist(items){return items.length?h('ul',null,items.map(function(t){return h('li',null,t);})):h('p',{class:'snone'},emptyNote());}
+function scSheet(){
+  var back=SCREENS[SCREENS.indexOf('sheet')-1];
+  var intro=h('div',{class:'wbintro'},h('h2',null,'Take your work with you',h('span',{class:'optbadge'},'Optional')),
+    h('p',{class:'lead'},'Everything you prepared, on one page. If you\u2019d like to keep it, copy it into your notes or save it as a PDF before you close this page. Nothing is sent anywhere.'));
+  var navEl=h('div',{class:'nav'},h('button',{type:'button',class:'btn',onclick:function(){go(back);}},'Back'),h('span',{class:'spacer'}),
+    h('button',{type:'button',class:'btn',onclick:startOver},'Start over'));
+  if(!S.who){
+    return h('section',{class:'sheetscr'},intro,
+      h('div',{class:'card'},h('p',{style:'margin:0 0 12px'},'Your prep sheet fills in as you work. Choose your stakeholder to get started.'),
+        h('button',{type:'button',class:'btn primary',onclick:function(){go('meet');}},'Choose a stakeholder')),
+      navEl);
+  }
+  var p=P(),b=bestArea(),d=todayStr();
+  var hy=S.hyp.filter(function(o){return (o.t||'').trim();});
+  var status=h('p',{class:'sstatus',role:'status','aria-live':'polite'});
+  var copyB=h('button',{type:'button',class:'btn primary'},ico('copy'),'Copy to clipboard');
+  var pdfB=h('button',{type:'button',class:'btn'},ico('save'),'Save as PDF');
+  copyB.addEventListener('click',function(){
+    copyText(sheetText(),function(ok){
+      status.className='sstatus '+(ok?'good':'bad');
+      status.textContent=ok?'Copied. Paste it into your notes, an email or a document.':'Your browser blocked copying. Use Save as PDF instead.';
+    });
+  });
+  pdfB.addEventListener('click',printSheet);
+  var sheet=h('article',{class:'sheet',id:'sheet','aria-label':'Your prep sheet'},
+    h('div',{class:'shtop'},
+      h('p',{class:'clabel sm'},'CEDG executive meeting prep'),
+      h('div',{class:'shwho'},h('img',{src:IMG[p.key],alt:''}),h('div',null,h('h3',{class:'shname'},p.name),h('span',{class:'muted'},p.title+' \u00B7 CEDG'))),
+      h('p',{class:'shcore'},h('b',null,'Their core question: '),'\u201C'+p.coreQ+'\u201D')),
+    b?h('div',{class:'sbest'},h('p',{class:'clabel sm'},'\u2605 My best opener \u00B7 '+b.name),h('p',{class:'sbq'},S.q[b.id].trim())):null,
+    h('section',{class:'ssec'},h('h4',{class:'sh'},'Part 1 \u00B7 My point of view'),
+      h('div',{class:'scols'},
+        scol('Likely cares about',slist(filled(S.cares))),
+        scol('Hypotheses',hy.length?h('ol',null,hy.map(function(o){return h('li',null,o.t.trim(),o.tag?h('span',{class:'badge '+o.tag},o.tag==='fact'?'Fact':'Guess'):null);})):h('p',{class:'snone'},emptyNote())),
+        scol('Still need to learn',slist(filled(S.learn))))),
+    h('section',{class:'ssec'},h('h4',{class:'sh'},'Part 2 \u00B7 My discovery questions'),
+      h('div',{class:'sqs'},AREAS.map(function(a){
+        var q=(S.q[a.id]||'').trim();
+        return h('div',{class:'sq'},h('span',{class:'sqa'},a.name),
+          h('p',null,q||emptyNote(),b&&b.id===a.id?h('span',{class:'sstar'},'\u2605 Best opener'):null));
+      }))),
+    h('p',{class:'sfoot'},'Prepared in the CEDG whiteboard activity'+(d?' \u00B7 '+d:'')));
+  return h('section',{class:'sheetscr'},intro,h('div',{class:'sacts'},copyB,pdfB,status),sheet,navEl);
+}
+
+/* ---------- start over (top bar and last screen) ---------- */
+function startOver(){
+  if(S.dirty&&!window.confirm('Start over? This clears everything you typed.'))return;
+  closeProfile(true);S=fresh();go('start');
+}
+(function(){var b=document.getElementById('resetBtn');if(b)b.addEventListener('click',startOver);})();
+
+/* ---------- knowledge check ---------- */
+var KC=[
+ {p:1,q:'You want a first meeting with Priya, CEDG\u2019s CFO. Which of these is a proven way to open the door?',
+  o:['Send her a brochure about your AI services','Offer a demo of the latest Copilot features','Wait for her team to issue an RFP','Lead with an insight on a change CEDG faces, such as winning Ironbridge'],a:3,
+  why:'Executives make time for partners who bring them something new. Lead with an outside-in insight on a change they face, such as a new strategy, a regulation or a big win like Ironbridge, not your product. Two other proven plays: borrow a warm door through the Microsoft account team, and match executive to executive.',
+  key:'Open doors with an insight on a change they face, not your product.'},
+ {p:1,q:'What is a point of view?',
+  o:['An informed hypothesis that links outside pressures to the customer\u2019s priorities and starts a conversation','A diagnosis of what\u2019s wrong in the customer\u2019s business','A product pitch tailored to the customer\u2019s industry','A list of the AI use cases you can deliver'],a:0,
+  why:'A point of view is an informed hypothesis. It connects outside pressures to the customer\u2019s priorities, then brings an insight or possibility that helps them think differently. It\u2019s a conversation starter, not a diagnosis or a product pitch.',
+  key:'A point of view is an informed hypothesis: a conversation starter, not a diagnosis or a product pitch.'},
+ {p:1,q:'Preparing \u201Cfrom the outside in\u201D means starting with\u2026',
+  o:['The customer\u2019s licence count and renewal date','What\u2019s changing in their market, such as regulation, suppliers or competition','A demo of the latest product features','The IT team\u2019s wish list'],a:1,
+  why:'A point of view starts outside the customer\u2019s walls. Outside pressures create relevance and urgency. Then you connect them to what your stakeholder cares about.',
+  key:'Start with outside pressures, then connect them to your stakeholder\u2019s priorities.'},
+ {p:1,q:'Which of these is a hypothesis you could test with Priya, the CFO?',
+  o:['\u201CPriya needs Copilot for her finance team.\u201D','\u201CPriya\u2019s billing process is broken.\u201D','\u201CWe think Priya may be worried about margin on Ironbridge, because scope changes reach finance late.\u201D','\u201CWhat are Priya\u2019s AI priorities?\u201D'],a:2,
+  why:'A useful hypothesis follows the pattern \u201CWe think [stakeholder] may be worried about this, because of that.\u201D It names no product and doesn\u2019t claim to know the answer. Then mark the \u201Cbecause\u201D as a fact or a guess.',
+  key:'\u201CWe think \u2026 may be worried about \u2026, because \u2026\u201D, with no product in it.'},
+ {p:2,q:'James, the COO, tells you: \u201CSenior people keep getting pulled into coordination work instead of the work only they can do.\u201D Where does that go on the discovery whiteboard?',
+  o:['Business Objectives','Process Challenges','Success Criteria','Constraints & Risks'],a:1,
+  why:'Process Challenges capture where the stakeholder experiences friction or inefficiency in the way work gets done today. Coordination work pulling senior people away is exactly that.',
+  key:'Friction in how work gets done today goes under Process Challenges.'},
+ {p:2,q:'Which discovery question is most likely to open a real conversation?',
+  o:['\u201CDon\u2019t you think your billing takes too long?\u201D','\u201CWould an AI assistant help your team with WIP reviews?\u201D','\u201CHow do scope and change decisions reach your team today?\u201D','\u201CIs billing your biggest challenge?\u201D'],a:2,
+  why:'Good discovery questions are simple, open and conversational. The others assume a problem, suggest a solution or can be answered with a yes or no.',
+  key:'Ask open questions that don\u2019t assume a problem or suggest a solution.'}
+];
+var LETTERS='ABCD';
+function kcHas(i){var a=S.kc.ans[i];return a!==undefined&&a!==null;}
+function kcAnswered(){var n=0;KC.forEach(function(Q,i){if(kcHas(i))n++;});return n;}
+function kcScore(){var n=0;KC.forEach(function(Q,i){if(S.kc.ans[i]===Q.a)n++;});return n;}
+function kcFocus(sel){var t=app.querySelector(sel);if(t){if(!t.getAttribute('tabindex'))t.setAttribute('tabindex','-1');try{t.focus({preventScroll:true});}catch(e){t.focus();}}}
+function kcTo(i){S.kc.i=i;S.kc.done=false;render();window.scrollTo(0,0);kcFocus('.kcq');}
+function kcPick(j){S.kc.ans[S.kc.i]=j;markDirty();refresh();kcFocus('.kcfb');}
+function kcFinish(){S.kc.done=true;markDirty();render();window.scrollTo(0,0);kcFocus('h2');}
+function kcDots(){
+  return h('ol',{class:'kcdots','aria-hidden':'true'},KC.map(function(Q,j){
+    var st=kcHas(j)?(S.kc.ans[j]===Q.a?' right':' wrong'):'';
+    return h('li',{class:'kcdot'+st+(j===S.kc.i?' cur':'')});
+  }));
+}
+function scKC(){
+  if(S.kc.done)return kcResult();
+  var i=S.kc.i,Q=KC[i],ans=S.kc.ans[i],done=kcHas(i),last=i===KC.length-1;
+  var opts=h('div',{class:'kcopts',role:'group','aria-labelledby':'kcq'});
+  Q.o.forEach(function(o,j){
+    var st='',mark=null;
+    if(done&&j===Q.a){st=' right';mark=h('span',{class:'kcm good'},ans===j?'\u2713 Your answer: correct':'\u2713 Correct answer');}
+    else if(done&&j===ans){st=' wrong';mark=h('span',{class:'kcm bad'},'\u2717 Your answer');}
+    opts.appendChild(h('button',{type:'button',class:'kcopt'+st,'aria-pressed':ans===j?'true':'false','aria-disabled':done?'true':null,onclick:function(){if(!kcHas(i))kcPick(j);}},
+      h('span',{class:'kcl','aria-hidden':'true'},LETTERS.charAt(j)),h('span',{class:'kct'},o),mark));
+  });
+  var fb=done?h('div',{class:'kcfb '+(ans===Q.a?'good':'tip')},
+      h('p',{class:'kcv'},ans===Q.a?'Correct.':'Not quite. The answer is '+LETTERS.charAt(Q.a)+'.'),
+      h('p',null,Q.why)):
+    h('p',{class:'kchint'},'Choose an answer to see why.');
+  return h('section',null,
+    h('div',{class:'wbintro'},h('h2',null,'Knowledge check'),
+      h('p',{class:'lead'},'Six quick questions on today\u2019s session and the two parts of the activity. About 5 minutes. Your answers stay on this page: nothing is saved or sent.')),
+    h('div',{class:'card kc'},
+      h('div',{class:'kctop'},h('p',{class:'clabel sm'},'Question '+(i+1)+' of '+KC.length+' \u00B7 Part '+Q.p),kcDots()),
+      h('h3',{class:'kcq',id:'kcq'},Q.q),
+      opts,fb),
+    h('div',{class:'nav'},
+      i>0?h('button',{type:'button',class:'btn',onclick:function(){kcTo(i-1);}},'Previous'):h('button',{type:'button',class:'btn',onclick:function(){go('d2');}},'Back'),
+      h('span',{class:'spacer'}),
+      h('span',{class:'counter'},kcAnswered()+' of '+KC.length+' answered'),
+      last?h('button',{type:'button',class:'btn primary',onclick:kcFinish},'See your result'):
+        h('button',{type:'button',class:'btn primary',onclick:function(){kcTo(i+1);}},'Next question')));
+}
+function kcResult(){
+  var sc=kcScore(),n=KC.length;
+  var msg=sc===n?'All correct. Take these ideas into your next customer meeting.':(sc>=n-2?'Good result. Review the ones you missed below.':'Have another look at the key ideas below, then try again.');
+  function row(j){
+    var Q=KC[j],st=!kcHas(j)?'skip':(S.kc.ans[j]===Q.a?'good':'bad');
+    var lab=st==='good'?'Correct':(st==='bad'?'Missed':'Not answered');
+    return h('li',{class:'kcr'},
+      h('span',{class:'kcri '+(st==='good'?'good':'bad'),'aria-hidden':'true'},st==='good'?'\u2713':(st==='bad'?'\u2717':'\u2013')),
+      h('div',null,h('span',{class:'sr'},lab+': '),h('b',null,Q.key),h('br'),
+        h('button',{type:'button',class:'btn link small',onclick:function(){kcTo(j);}},'Review question '+(j+1))));
+  }
+  var groups=[1,2].map(function(p){
+    var idx=[];KC.forEach(function(Q,j){if(Q.p===p)idx.push(j);});
+    var right=idx.filter(function(j){return S.kc.ans[j]===KC[j].a;}).length;
+    return h('div',{class:'kcgrp'},
+      h('div',{class:'kcgh'},h('h3',null,EYEBROW['p'+p]),h('span',{class:'kcgs'},right+' of '+idx.length+' correct')),
+      h('ul',{class:'kclist'},idx.map(row)),
+      right<idx.length?h('button',{type:'button',class:'btn small',onclick:function(){go('p'+p);}},'Revisit Part '+p):null);
+  });
+  return h('section',null,
+    h('div',{class:'wbintro'},h('h2',null,'Your knowledge check result')),
+    h('div',{class:'card kcres'},h('p',{class:'kcscore'},h('span',{class:'kcbig'},sc+' of '+n),' correct'),h('p',{class:'muted',style:'margin:0'},msg)),
+    h('div',{class:'card'},head('bulb','Key ideas to take away'),groups),
+    h('div',{class:'aside-note endnote'},ico('flag'),h('span',null,h('b',null,'That\u2019s the end of the activity. '),'If you want to keep what you prepared, you can copy or save your prep sheet. This is optional.')),
+    h('div',{class:'nav'},
+      h('button',{type:'button',class:'btn',onclick:function(){S.kc={i:0,ans:[],done:false};markDirty();kcTo(0);}},'Try again'),
+      h('span',{class:'spacer'}),
+      h('button',{type:'button',class:'btn',onclick:function(){go('sheet');}},ico('save'),'Take your work with you (optional)')));
 }
 
 /* ---------- stakeholder profile panel ---------- */
@@ -1087,12 +1721,13 @@ function openProfile(opener){
 }
 
 /* ---------- tabs engine ---------- */
-var SC={start:scStart,cedg:scCedg,p1:scP1,d1:scD1,p2:scP2,d2:scD2};
-var TABOF={start:'start',cedg:'cedg',p1:'p1',d1:'p1',p2:'p2',d2:'p2'};
-var HASH={start:'start',cedg:'cedg',p1:'part1-whiteboard',d1:'part1-debrief',p2:'part2-whiteboard',d2:'part2-debrief'};
+var SC={start:scStart,cedg:scCedg,meet:scMeet,p1:scP1,d1:scD1,p2:scP2,d2:scD2,kc:scKC,sheet:scSheet};
+var TABOF={start:'start',cedg:'cedg',meet:'p1',p1:'p1',d1:'p1',p2:'p2',d2:'p2',kc:'kc',sheet:'kc'};
+var HASH={start:'start',cedg:'cedg',meet:'part1-stakeholder',p1:'part1-whiteboard',d1:'part1-debrief',p2:'part2-whiteboard',d2:'part2-debrief',kc:'knowledge-check',sheet:'prep-sheet'};
 var VIEW={};Object.keys(HASH).forEach(function(k){VIEW[HASH[k]]=k;});
-var TABS=[{id:'start',icon:'flag',label:'Start'},{id:'cedg',icon:'building',label:'CEDG',sub:'Case study'},{id:'p1',icon:'pencil',label:'Part 1',sub:'Whiteboard'},{id:'p2',icon:'chat',label:'Part 2',sub:'Discovery whiteboard'}];
-var STEPS={p1:[['p1','Whiteboard'],['d1','Debrief']],p2:[['p2','Whiteboard'],['d2','Debrief']]};
+var TABS=[{id:'start',icon:'flag',label:'Start'},{id:'cedg',icon:'building',label:'CEDG',sub:'Case study'},{id:'p1',icon:'pencil',label:'Part 1',sub:'Whiteboard'},{id:'p2',icon:'chat',label:'Part 2',sub:'Discovery whiteboard'},{id:'kc',icon:'check',label:'Wrap-up',sub:'Check and prep sheet'}];
+var STEPS={p1:[['meet','Stakeholder'],['p1','Whiteboard'],['d1','Debrief']],p2:[['p2','Whiteboard'],['d2','Debrief']],kc:[['kc','Knowledge check'],['sheet','Prep sheet (optional)']]};
+var EYEBROW={p1:'Part 1 \u00B7 Prepare for executive engagement',p2:'Part 2 \u00B7 Prepare to discover what matters',p3:'Part 3 \u00B7 Populate the whiteboard',kc:'Wrap-up \u00B7 Check what you learned'};
 function p1Done(){return S.hyp.some(function(o){return o.t.trim();});}
 function qCount(){return AREAS.filter(function(a){return (S.q[a.id]||'').trim();}).length;}
 var tabsEl=document.getElementById('tabs'),TABEL={};
@@ -1114,6 +1749,7 @@ function updateTabs(){
     b.appendChild(h('span',{class:'tl'},T.label,T.sub?h('span',{class:'tsub'},' \u00B7 '+T.sub):null));
     if(T.id==='p1'&&S.who&&p1Done())b.appendChild(h('span',{class:'tbadge done'},h('span',{'aria-hidden':'true'},'\u2713'),h('span',{class:'sr'},' hypotheses drafted')));
     if(T.id==='p2'&&S.who){var n=qCount();if(n)b.appendChild(h('span',{class:'tbadge'+(n===5?' done':'')},n+'/5',h('span',{class:'sr'},' questions drafted')));}
+    if(T.id==='kc'){var m=kcAnswered();if(m)b.appendChild(h('span',{class:'tbadge'+(S.kc.done?' done':'')},(S.kc.done?kcScore():m)+'/'+KC.length,h('span',{class:'sr'},S.kc.done?' correct':' answered')));}
     b.setAttribute('aria-selected',T.id===cur?'true':'false');
     b.setAttribute('tabindex',T.id===cur?'0':'-1');
   });
@@ -1127,8 +1763,8 @@ function stepper(t,v){
       h('span',{class:'sn','aria-hidden':'true'},String(i+1)),h('span',{class:'slabel'},s[1])));
   });
   return h('div',{class:'stepbox'},
-    h('p',{class:'eyebrow'},t==='p1'?'Part 1 \u00B7 Prepare for executive engagement':'Part 2 \u00B7 Prepare to discover what matters'),
-    h('nav',{class:'steps','aria-label':t==='p1'?'Part 1 steps':'Part 2 steps'},items));
+    h('p',{class:'eyebrow'},EYEBROW[t]),
+    h('nav',{class:'steps','aria-label':t==='kc'?'Wrap-up steps':'Part '+t.charAt(1)+' steps'},items));
 }
 function render(){
   var v=S.screen,t=TABOF[v];
@@ -1136,8 +1772,9 @@ function render(){
   if(STEPS[t])app.appendChild(stepper(t,v));
   app.appendChild(SC[v]());
   S.last[t]=v;
-  if(v==='d1'||v==='d2')S.seen[v]=true;
+  if(v==='d1'||v==='d2'||v==='d3')S.seen[v]=true;
   app.setAttribute('aria-labelledby','tab-'+t);
+  if(document.body&&document.body.classList)document.body.classList.toggle('on-sheet',v==='sheet');
   document.getElementById('where').textContent=WHERE[v];
   document.title=(S.who&&v!=='start'&&v!=='cedg'?P().first+' \u00B7 ':'')+'CEDG Whiteboard Activity: Prepare for Your Executive Meeting';
   updateTabs();
@@ -1158,6 +1795,7 @@ function go(v,mode){
 }
 function goTab(t){
   var v=(t==='start'||t==='cedg')?t:(S.last[t]||t);
+  if(t==='p1'&&!S.who)v='meet';
   if(v===S.screen)return;
   go(v,'tab');
 }

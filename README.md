@@ -6,15 +6,18 @@ Hands-on activities for partners, built on CEDG, the fictional case study compan
 
 ## Prepare for your first CEDG executive meeting
 
-A whiteboard activity in two short parts, each followed by a debrief:
+A whiteboard activity in two parts, each followed by a debrief, then a short wrap-up. The whole activity takes about an hour, with a presenter guiding each part.
 
-- **Part 1 (about 12 minutes):** choose a CEDG executive and put your point of view on a digital whiteboard.
-- **Part 2 (about 10 minutes):** write the discovery questions you'd ask.
+- **Part 1 (about 20 minutes):** choose a CEDG executive and put your point of view on a digital whiteboard.
+- **Part 2 (about 30 minutes):** write the discovery questions you'd ask, and hear how the executive might reply.
+- **Wrap-up (about 5 minutes):** a six-question knowledge check. If you want to keep your work, copy or save your prep sheet.
+
+The debriefs include worked examples to compare with your own. They show one good answer, not the only one.
 
 ## Using the activity
 
 - No sign-in and nothing to install. Best in Microsoft Edge or another modern browser.
-- Nothing you type is saved or sent. Closing or refreshing the page clears it, so keep it open until the debrief.
+- Nothing you type is sent anywhere. Closing or refreshing the page clears it. To keep your work, copy or save your prep sheet at the end (optional).
 - Select **Download** to keep a copy. The downloaded file works without an internet connection.
 
 ## About CEDG
@@ -28,7 +31,7 @@ This repository is intended as an example or learning tool. Each activity is one
 | Path | What it is |
 |---|---|
 | `index.html` | Landing page |
-| `earn-commitment/index.html` | The whiteboard activity |
+| `earn-commitment/index.html` | The whiteboard activity (version 2.4, shown at the bottom of the page) |
 | `.nojekyll` | Tells GitHub Pages to publish the files as they are |
 
 ## Trademarks
