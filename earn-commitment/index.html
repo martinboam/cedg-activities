@@ -580,6 +580,7 @@ details.glance .glink{margin-top:4px;padding-inline:0;}
   .casepic .hero-brand{inset-block-start:16px;inset-inline-start:16px;}
 }
 /* ---------- Part 1, step 1: meet your stakeholder ---------- */
+.fahint{margin:0 0 10px;font-size:14px;line-height:1.4;color:var(--ink-2);}
 .meet-tip{display:flex;gap:10px;align-items:flex-start;margin:0 0 16px;font-size:15px;color:var(--ink-2);}
 .meet-tip .ico{width:20px;height:20px;flex:none;color:var(--accent);}
 .person[aria-pressed="true"] .pgo::after{content:none;}
@@ -793,7 +794,7 @@ a.theme-btn{text-decoration:none;}
 </header>
 <div class="tabband"><div class="tabbar" id="tabs" role="tablist" aria-label="Activity sections"></div></div>
 <main id="app" role="tabpanel" aria-live="off"></main>
-<footer><p class="ftag">CEDG · People. Places. Possibilities.</p><p>Based on the Microsoft AI Value Accelerator (AVA). Nothing you type is sent anywhere. Closing or refreshing this page clears your notes. If you want to keep them, copy or save your prep sheet at the end.</p><p class="ver">Version 2.6 · 29 December 2026</p></footer>
+<footer><p class="ftag">CEDG · People. Places. Possibilities.</p><p>Based on the Microsoft AI Value Accelerator (AVA). Nothing you type is sent anywhere. Closing or refreshing this page clears your notes, so copy or save your prep sheet before you leave.</p><p class="ver">Version 2.7 · 30 December 2026</p></footer>
 
 <script>
 (function(){
@@ -907,7 +908,7 @@ function checkHyp(x){
   if(SOLUTION_RE.test(x.w+' '+x.b))return {k:'tip',m:'This sounds like a solution. For now, stay with what '+p.first+' may be worried about, and why.'};
   if(!x.w.trim())return {k:'info',m:'Add what '+p.first+' may be worried about.'};
   if(!x.b.trim())return {k:'info',m:'Add the \u201Cbecause\u201D. What makes you think so?'};
-  if(!x.basis)return {k:'info',m:'Now mark it: is your \u201Cbecause\u201D a fact from the profile, or your guess?'};
+  if(!x.basis)return {k:'info',m:'Now mark it: is your \u201Cbecause\u201D a fact from the profile, or an assumption to test?'};
   return {k:'good',m:'Clear hypothesis. It is ready to test with '+p.first+'.'};
 }
 function fbEl(res,el){
@@ -1055,7 +1056,7 @@ function checkH(o){
   if(SOLUTION_RE.test(t))return {k:'tip',m:'This sounds like a solution. Stay with what '+p.first+' may be worried about, and why.'};
   if(words(t)<5)return {k:'info',m:'Keep going: what may worry '+p.first+', and why?'};
   if(!/\b(because|since|given)\b/i.test(t))return {k:'info',m:'Add the \u201Cbecause\u201D. What makes you think so?'};
-  if(!o.tag)return {k:'info',m:'Is your \u201Cbecause\u201D a fact from the profile, or your guess? Tap one.'};
+  if(!o.tag)return {k:'info',m:'Is your \u201Cbecause\u201D a fact from the profile, or an assumption to test? Mark one.'};
   return {k:'good',m:'Clear hypothesis, ready to test with '+p.first+'.'+(S.hyp.filter(function(x){return (x.t||'').trim();}).length<2?' Aim for two or three.':'')};
 }
 function hasCare(t){return S.cares.some(function(o){return o.t.trim()===t;});}
@@ -1079,7 +1080,7 @@ function boardP1(){
   var hypWrap=h('div',{class:'notes'}),hs=[];
   var addH=h('button',{type:'button',class:'addnote'},h('span',{class:'plus','aria-hidden':'true'},'+'),'Add a hypothesis');
   function syncH(){
-    hs.forEach(function(x,i){x.num.textContent=(i+1)+'.';x.ta.setAttribute('aria-label','Hypothesis '+(i+1));x.grp.setAttribute('aria-label','Hypothesis '+(i+1)+': is your because a fact or a guess?');});
+    hs.forEach(function(x,i){x.num.textContent=(i+1)+'.';x.ta.setAttribute('aria-label','Hypothesis '+(i+1));x.grp.setAttribute('aria-label','Hypothesis '+(i+1)+': mark your because as a fact or an assumption');});
     addH.hidden=S.hyp.length>=3;
   }
   function focusEnd(ta){try{ta.focus();if(ta.setSelectionRange)ta.setSelectionRange(ta.value.length,ta.value.length);}catch(e){}}
@@ -1087,12 +1088,12 @@ function boardP1(){
     var fb=h('div',{class:'fb','aria-live':'polite'});
     var ta=stickyTA(o,'t','We think '+p.first+' may be worried about\u2026 because\u2026','Hypothesis',function(){fbEl(checkH(o),fb);});
     var fact=h('button',{type:'button',class:'tagb','aria-pressed':o.tag==='fact'?'true':'false'},'Fact');
-    var guess=h('button',{type:'button',class:'tagb','aria-pressed':o.tag==='guess'?'true':'false'},'Guess');
+    var guess=h('button',{type:'button',class:'tagb','aria-pressed':o.tag==='guess'?'true':'false'},'Assumption');
     function setTag(v){o.tag=(o.tag===v?'':v);fact.setAttribute('aria-pressed',o.tag==='fact'?'true':'false');guess.setAttribute('aria-pressed',o.tag==='guess'?'true':'false');markDirty();fbEl(checkH(o),fb);}
     fact.addEventListener('click',function(){setTag('fact');});
     guess.addEventListener('click',function(){setTag('guess');});
     var num=h('span',{class:'hnum','aria-hidden':'true'});
-    var grp=h('div',{class:'tagrow',role:'group'},h('span',null,'Fact or guess?'),fact,guess);
+    var grp=h('div',{class:'tagrow',role:'group'},h('span',null,'Mark as:'),fact,guess);
     var x=h('button',{type:'button',class:'nx','aria-label':'Remove this hypothesis'},'\u00D7');
     var el=h('div',null,h('div',{class:'sticky del pink hyp'},num,ta,grp,x),fb);
     var rec={o:o,ta:ta,fb:fb,num:num,grp:grp,el:el};
@@ -1126,6 +1127,7 @@ function boardP1(){
     h('section',{class:'wbcol','aria-label':'Likely cares about'},h('h3',{class:'wbh'},'Likely cares about'),h('p',{class:'colhint'},'From '+p.first+'\u2019s profile, in your own words.'),
       p1Hint('p1cares','Start with '+p.first+'\u2019s core question and core objectives in the profile. What would '+p.first+' want to protect, improve or avoid this year?'),cares.el),
     h('section',{class:'wbcol','aria-label':'Hypotheses'},h('h3',{class:'wbh'},'Hypotheses (2\u20133)'),
+      h('p',{class:'fahint'},h('b',null,'Fact'),' = stated in the profile. ',h('b',null,'Assumption'),' = something to test with a question.'),
       p1Hint('p1hyp',[h('p',null,'Pick one of the six outside pressures below. How could it affect what '+p.first+' cares about? Then add your \u201Cbecause\u201D.'),
         h('ul',{class:'lensl hintl'},LENSES.map(function(L){return h('li',null,h('b',null,L.name),h('span',{class:'muted'},' \u00B7 '+L.tag));}))]),hypWrap,hypIdeas),
     h('section',{class:'wbcol','aria-label':'Still need to learn'},h('h3',{class:'wbh'},'Still need to learn'),
@@ -1170,13 +1172,14 @@ function scStart(){
           h('ul',{class:'rules'},
             h('li',null,'Work on your own.'),
             h('li',null,'Your presenter will tell you when to start and stop.'),
-            h('li',null,'Nothing you type is sent anywhere, and closing or refreshing the page clears it. At the end, you can copy your work or save it as a PDF.'))))),
+            h('li',null,'Use the tabs at the top to move between parts, and the numbered steps to move within a part. Your notes stay in place.'),
+            h('li',null,h('b',null,'Your work stays private. '),'Nothing you type is sent or stored anywhere. Closing or refreshing the page clears your notes, so copy or save your prep sheet before you leave.'))))),
     h('div',{class:'card'},
       head('compass','What you\u2019ll do'),
       h('ol',{class:'parts tiles'},
-        h('li',null,h('span',{class:'num'},'1'),h('div',null,h('b',null,'Prepare for executive engagement'),h('span',{class:'ptime'},'About 20 minutes'),'Meet your stakeholder, then put your point of view on a whiteboard.')),
-        h('li',null,h('span',{class:'num'},'2'),h('div',null,h('b',null,'Prepare to discover what matters'),h('span',{class:'ptime'},'About 30 minutes'),'Write one question for each of the five areas of the discovery whiteboard.')),
-        h('li',null,h('span',{class:'num'},'3'),h('div',null,h('b',null,'Wrap-up'),h('span',{class:'ptime'},'About 5 minutes'),'A six-question knowledge check. Then, if you want to keep your work, copy or save your prep sheet.'))),
+        h('li',null,h('span',{class:'num'},'1'),h('div',null,h('b',null,'Prepare for executive engagement'),h('span',{class:'ptime'},'About 20 minutes'),'Meet your stakeholder, then capture what you know, assume and still need to learn on a whiteboard.')),
+        h('li',null,h('span',{class:'num'},'2'),h('div',null,h('b',null,'Prepare to discover what matters'),h('span',{class:'ptime'},'About 30 minutes'),'Write one question for each of the five discovery areas to learn their priorities, challenges and goals.')),
+        h('li',null,h('span',{class:'num'},'3'),h('div',null,h('b',null,'Wrap-up'),h('span',{class:'ptime'},'About 5 minutes'),'A six-question knowledge check, then copy or save your prep sheet.'))),
       h('p',{class:'muted small',style:'margin:14px 0 0'},'The whole activity takes about an hour, with your presenter guiding each part.')),
     nav(null,'cedg','Next: Meet CEDG'));
 }
@@ -1229,8 +1232,7 @@ function scMeet(){
   if(choosing){
     return h('section',null,
       h('div',{class:'wbintro'},h('h2',null,'Meet your stakeholder'),
-        h('p',{class:'lead'},'You have a first meeting with one CEDG leader. Choose who you\u2019re meeting. Their profile opens next.')),
-      h('p',{class:'meet-tip'},ico('bulb'),h('span',null,'Not sure who to pick? Choose Priya, the CFO from the session.')),
+        h('p',{class:'lead'},'You\u2019re preparing for your first meeting with a CEDG executive. Choose the stakeholder you\u2019d like to meet. Their profile will open next.')),
       grid,
       h('div',{class:'nav'},h('button',{type:'button',class:'btn',onclick:function(){go('cedg');}},'Back to CEDG'),h('span',{class:'spacer'}),h('span',{class:'counter'},'Choose a stakeholder to continue')));
   }
@@ -1243,7 +1245,6 @@ function scMeet(){
       h('button',{type:'button',class:'btn link small',onclick:function(){S.picking=true;refresh();}},'Change stakeholder')),
     h('p',{class:'readcue'},ico('search'),h('span',null,h('b',null,'Read '+p.first+'\u2019s profile before you start. '),'Look for '+p.first+'\u2019s core question, objectives and challenges. You\u2019ll use them on your whiteboard.')),
     profileInline(p),
-    tabsHint(),
     nav('cedg','p1','Next: Start my whiteboard','Back to CEDG'));
 }
 function scP1(){
@@ -1262,10 +1263,11 @@ function debriefHead(n,msg,qs){
     h('p',{class:'ps'},msg),
     h('ol',{class:'dql'},qs.map(function(q,k){return h('li',null,h('span',{class:'dqn','aria-hidden':'true'},String(k+1)),h('span',null,q));})));
 }
-function foldWB(key,label,body){
-  var d=h('details',{class:'fold'},h('summary',null,label),body);
-  d.open=S.stepsOpen[key]===true;
-  d.addEventListener('toggle',function(){S.stepsOpen[key]=!!d.open;});
+function foldWB(key,label,body,openLabel){
+  var sm=h('summary',null,label),d=h('details',{class:'fold'},sm,body);
+  function lab(){if(openLabel)sm.textContent=d.open?openLabel:label;}
+  d.open=S.stepsOpen[key]===true;lab();
+  d.addEventListener('toggle',function(){S.stepsOpen[key]=!!d.open;lab();});
   return d;
 }
 function miniP1(){
@@ -1273,7 +1275,7 @@ function miniP1(){
   var p=P();
   function col(title,items){return h('div',{class:'wbcol'},h('p',{class:'wbh'},title),items.length?h('div',{class:'notes'},items):h('p',{class:'wbnone'},'Nothing yet'));}
   var cares=S.cares.filter(function(o){return o.t.trim();}).map(function(o){return h('div',{class:'sticky ro yellow'},o.t.trim());});
-  var hyps=S.hyp.filter(function(o){return o.t.trim();}).map(function(o){return h('div',{class:'sticky ro pink'},o.t.trim(),o.tag?h('span',{class:'badge '+o.tag},o.tag==='fact'?'Fact':'Guess'):null);});
+  var hyps=S.hyp.filter(function(o){return o.t.trim();}).map(function(o){return h('div',{class:'sticky ro pink'},o.t.trim(),o.tag?h('span',{class:'badge '+o.tag},o.tag==='fact'?'Fact':'Assumption'):null);});
   var learn=S.learn.filter(function(o){return o.t.trim();}).map(function(o){return h('div',{class:'sticky ro blue'},o.t.trim());});
   return h('div',{class:'wb mini'},h('div',{class:'wb-surface'},
     h('div',{class:'wbwho'},h('span',{class:'wblabel'},'Stakeholder:'),h('img',{src:IMG[p.key],alt:''}),h('span',{class:'wbname'},h('b',null,p.name),h('span',null,p.title))),
@@ -1337,7 +1339,7 @@ function exampleP1(){
     exNote('One good point of view for '+p.first+', not the only one. Written for this activity from '+p.first+'\u2019s profile.'),
     h('div',{class:'wb mini'},h('div',{class:'wb-surface'},h('div',{class:'wbcols'},
       col('Likely cares about',e.cares.map(function(t){return h('div',{class:'sticky ro yellow'},t);})),
-      col('Hypotheses (2\u20133)',e.hyp.map(function(x){return h('div',{class:'sticky ro pink'},x.t,h('span',{class:'badge '+x.tag},x.tag==='fact'?'Fact':'Guess'),x.lens?h('span',{class:'exlens'},'Outside pressure: '+x.lens):null);})),
+      col('Hypotheses (2\u20133)',e.hyp.map(function(x){return h('div',{class:'sticky ro pink'},x.t,h('span',{class:'badge '+x.tag},x.tag==='fact'?'Fact':'Assumption'),x.lens?h('span',{class:'exlens'},'Outside pressure: '+x.lens):null);})),
       col('Still need to learn',e.learn.map(function(t){return h('div',{class:'sticky ro blue'},t);}))))));
 }
 function exampleQs(){
@@ -1361,10 +1363,10 @@ function exampleAfter(){
 function scD1(){
   var p=S.who?P():null,nm=p?p.first:'your stakeholder';
   return h('section',null,
-    debriefHead(1,'Your presenter will ask a few people to share.',[
+    debriefHead(1,'Take 2 minutes to reflect individually. Your presenter will invite a few participants to share.',[
       'What did you notice about preparing from the outside in?',
       'What would you now ask '+nm+' instead of assume?']),
-    foldWB('d1wb','Show my whiteboard',miniP1()),
+    foldWB('d1wb','Show whiteboard',miniP1(),'Hide whiteboard'),
     foldWB('d1ex','Compare with an example point of view',exampleP1()),
     nav('p1','p2','Go to Part 2','Back to my whiteboard'));
 }
@@ -1499,7 +1501,7 @@ function scD2(){
   }
   drawBest();
   return h('section',null,
-    debriefHead(2,'Your presenter will ask a few people to share. Pick your best opener below so you\u2019re ready.',[
+    debriefHead(2,'Take 2 minutes to reflect individually. Your presenter will invite a few participants to share. Pick your best opener below so you\u2019re ready.',[
       'Share one question you think would open the best conversation with '+nm+', and why.',
       'Does the question invite '+nm+' to think, or subtly push them toward an answer?']),
     h('h3',{class:'minih'},'Your questions'),
@@ -1523,7 +1525,7 @@ function sheetText(){
   if(b)L.push('','My best opener ('+b.name+')',S.q[b.id].trim());
   L.push('','PART 1: MY POINT OF VIEW');
   block('Likely cares about',filled(S.cares),false);
-  block('Hypotheses',S.hyp.filter(function(o){return (o.t||'').trim();}).map(function(o){return o.t.trim()+(o.tag?' ('+(o.tag==='fact'?'Fact':'Guess')+')':'');}),true);
+  block('Hypotheses',S.hyp.filter(function(o){return (o.t||'').trim();}).map(function(o){return o.t.trim()+(o.tag?' ('+(o.tag==='fact'?'Fact':'Assumption')+')':'');}),true);
   block('Still need to learn',filled(S.learn),false);
   L.push('','PART 2: MY DISCOVERY QUESTIONS');
   AREAS.forEach(function(a){L.push('',a.name+(b&&b.id===a.id?' (best opener)':''),(S.q[a.id]||'').trim()||'Not filled in yet');});
@@ -1557,8 +1559,8 @@ function scol(title,body){return h('div',{class:'scol'},h('h5',null,title),body)
 function slist(items){return items.length?h('ul',null,items.map(function(t){return h('li',null,t);})):h('p',{class:'snone'},emptyNote());}
 function scSheet(){
   var back=SCREENS[SCREENS.indexOf('sheet')-1];
-  var intro=h('div',{class:'wbintro'},h('h2',null,'Take your work with you',h('span',{class:'optbadge'},'Optional')),
-    h('p',{class:'lead'},'Everything you prepared, on one page. If you\u2019d like to keep it, copy it into your notes or save it as a PDF before you close this page. Nothing is sent anywhere.'));
+  var intro=h('div',{class:'wbintro'},h('h2',null,'Take your work with you'),
+    h('p',{class:'lead'},'Everything you prepared, on one page. Copy it into your notes or save it as a PDF before you close this page, because your work is not saved. Nothing is sent anywhere.'));
   var navEl=h('div',{class:'nav'},h('button',{type:'button',class:'btn',onclick:function(){go(back);}},'Back'),h('span',{class:'spacer'}),
     h('button',{type:'button',class:'btn',onclick:startOver},'Start over'));
   if(!S.who){
@@ -1588,7 +1590,7 @@ function scSheet(){
     h('section',{class:'ssec'},h('h4',{class:'sh'},'Part 1 \u00B7 My point of view'),
       h('div',{class:'scols'},
         scol('Likely cares about',slist(filled(S.cares))),
-        scol('Hypotheses',hy.length?h('ol',null,hy.map(function(o){return h('li',null,o.t.trim(),o.tag?h('span',{class:'badge '+o.tag},o.tag==='fact'?'Fact':'Guess'):null);})):h('p',{class:'snone'},emptyNote())),
+        scol('Hypotheses',hy.length?h('ol',null,hy.map(function(o){return h('li',null,o.t.trim(),o.tag?h('span',{class:'badge '+o.tag},o.tag==='fact'?'Fact':'Assumption'):null);})):h('p',{class:'snone'},emptyNote())),
         scol('Still need to learn',slist(filled(S.learn))))),
     h('section',{class:'ssec'},h('h4',{class:'sh'},'Part 2 \u00B7 My discovery questions'),
       h('div',{class:'sqs'},AREAS.map(function(a){
@@ -1623,7 +1625,7 @@ var KC=[
   key:'Start with outside pressures, then connect them to your stakeholder\u2019s priorities.'},
  {p:1,q:'Which of these is a hypothesis you could test with Priya, the CFO?',
   o:['\u201CPriya needs Copilot for her finance team.\u201D','\u201CPriya\u2019s billing process is broken.\u201D','\u201CWe think Priya may be worried about margin on Ironbridge, because scope changes reach finance late.\u201D','\u201CWhat are Priya\u2019s AI priorities?\u201D'],a:2,
-  why:'A useful hypothesis follows the pattern \u201CWe think [stakeholder] may be worried about this, because of that.\u201D It names no product and doesn\u2019t claim to know the answer. Then mark the \u201Cbecause\u201D as a fact or a guess.',
+  why:'A useful hypothesis follows the pattern \u201CWe think [stakeholder] may be worried about this, because of that.\u201D It names no product and doesn\u2019t claim to know the answer. Then mark the \u201Cbecause\u201D as a fact or an assumption.',
   key:'\u201CWe think \u2026 may be worried about \u2026, because \u2026\u201D, with no product in it.'},
  {p:2,q:'James, the COO, tells you: \u201CSenior people keep getting pulled into coordination work instead of the work only they can do.\u201D Where does that go on the discovery whiteboard?',
   o:['Business Objectives','Process Challenges','Success Criteria','Constraints & Risks'],a:1,
@@ -1700,11 +1702,11 @@ function kcResult(){
     h('div',{class:'wbintro'},h('h2',null,'Your knowledge check result')),
     h('div',{class:'card kcres'},h('p',{class:'kcscore'},h('span',{class:'kcbig'},sc+' of '+n),' correct'),h('p',{class:'muted',style:'margin:0'},msg)),
     h('div',{class:'card'},head('bulb','Key ideas to take away'),groups),
-    h('div',{class:'aside-note endnote'},ico('flag'),h('span',null,h('b',null,'That\u2019s the end of the activity. '),'If you want to keep what you prepared, you can copy or save your prep sheet. This is optional.')),
+    h('div',{class:'aside-note endnote'},ico('flag'),h('span',null,h('b',null,'That\u2019s the end of the activity. '),'Copy or save your prep sheet now. Your work is cleared when you close the page.')),
     h('div',{class:'nav'},
       h('button',{type:'button',class:'btn',onclick:function(){S.kc={i:0,ans:[],done:false};markDirty();kcTo(0);}},'Try again'),
       h('span',{class:'spacer'}),
-      h('button',{type:'button',class:'btn',onclick:function(){go('sheet');}},ico('save'),'Take your work with you (optional)')));
+      h('button',{type:'button',class:'btn primary',onclick:function(){go('sheet');}},ico('save'),'Take your work with you')));
 }
 
 /* ---------- stakeholder profile panel ---------- */
@@ -1759,7 +1761,7 @@ var TABOF={start:'start',cedg:'cedg',meet:'p1',p1:'p1',d1:'p1',p2:'p2',d2:'p2',k
 var HASH={start:'start',cedg:'cedg',meet:'part1-stakeholder',p1:'part1-whiteboard',d1:'part1-debrief',p2:'part2-whiteboard',d2:'part2-debrief',kc:'knowledge-check',sheet:'prep-sheet'};
 var VIEW={};Object.keys(HASH).forEach(function(k){VIEW[HASH[k]]=k;});
 var TABS=[{id:'start',icon:'flag',label:'Start'},{id:'cedg',icon:'building',label:'CEDG',sub:'Case study'},{id:'p1',icon:'pencil',label:'Part 1',sub:'Whiteboard'},{id:'p2',icon:'chat',label:'Part 2',sub:'Discovery whiteboard'},{id:'kc',icon:'check',label:'Wrap-up',sub:'Check and prep sheet'}];
-var STEPS={p1:[['meet','Stakeholder'],['p1','Whiteboard'],['d1','Debrief']],p2:[['p2','Whiteboard'],['d2','Debrief']],kc:[['kc','Knowledge check'],['sheet','Prep sheet (optional)']]};
+var STEPS={p1:[['meet','Stakeholder'],['p1','Whiteboard'],['d1','Debrief']],p2:[['p2','Whiteboard'],['d2','Debrief']],kc:[['kc','Knowledge check'],['sheet','Prep sheet']]};
 var EYEBROW={p1:'Part 1 \u00B7 Prepare for executive engagement',p2:'Part 2 \u00B7 Prepare to discover what matters',p3:'Part 3 \u00B7 Populate the whiteboard',kc:'Wrap-up \u00B7 Check what you learned'};
 function p1Done(){return S.hyp.some(function(o){return o.t.trim();});}
 function qCount(){return AREAS.filter(function(a){return (S.q[a.id]||'').trim();}).length;}
